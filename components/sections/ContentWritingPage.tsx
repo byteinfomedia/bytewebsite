@@ -101,10 +101,7 @@ export function ContentWritingPage() {
       {/* 4. Our Content Creation Process — horizontal timeline */}
       <section className="section-enterprise branding-surface-white branding-process-section">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <BrandingSectionHeading>{process.title}</BrandingSectionHeading>
-          <Reveal delay={0.06}>
-            <ChevronProcessTimeline steps={process.steps} />
-          </Reveal>
+          <ChevronProcessTimeline steps={process.steps} heading={process.title} />
         </div>
       </section>
 
@@ -120,7 +117,7 @@ export function ContentWritingPage() {
                   <ul className="mt-4 space-y-2">
                     {stage.items.map((item) => (
                       <li key={item} className="flex items-center gap-2 text-sm font-medium text-[#0A0F1C]">
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B2C]" />
+<div className="h-4 w-1 shrink-0 -skew-x-0 bg-[#FF6B2C]" />
                         {item}
                       </li>
                     ))}

@@ -2,7 +2,14 @@ export const esteemedClientsSection = {
   title: "Our Esteemed Clients",
 };
 
-export const esteemedClients = [
+export const esteemedClients = [  
+  {
+    name: "TecData",
+    logo: "/images/clients/tecdata.png",
+    logoAlt: "TecData logo",
+    logoClassName:
+      "max-h-9 w-full max-w-[8.75rem] object-contain object-center transition duration-300 group-hover:scale-[1.03]",
+  },
   {
     name: "GetYourDriver",
     logo: "/images/clients/getyourdriver.png",
@@ -22,7 +29,7 @@ export const esteemedClients = [
   },
   {
     name: "Paltech",
-    logo: "/images/clients/paltech.svg",
+    logo: "/images/clients/paltech.png",
     logoAlt: "Paltech logo",
   },
   {
@@ -31,7 +38,8 @@ export const esteemedClients = [
     logoAlt: "Yesminds logo",
     logoClassName:
       "max-h-9 w-full max-w-[8.75rem] object-contain object-center transition duration-300 group-hover:scale-[1.03]",
-  },
+  }, 
+  
   {
     name: "Asmitaa IKS",
     logo: "/images/clients/asmitaa-iks.svg",
@@ -43,3 +51,5 @@ export const esteemedClients = [
     logoAlt: "Khurana Smart Build logo",
   },
 ] as const;
+
+

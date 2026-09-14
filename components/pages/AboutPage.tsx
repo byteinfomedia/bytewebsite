@@ -17,27 +17,27 @@ export function AboutPage() {
       <section className="mesh-hero relative overflow-hidden py-14 sm:py-16">
         <div className="absolute inset-0 grid-pattern opacity-40" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8">
-          <Reveal>
-            <span className="inline-flex items-center rounded-full border border-[#FF6B2C]/35 bg-[#FF6B2C]/10 px-4 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-[#FF9A5C]">
-              {aboutPage.hero.badge}
-            </span>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
-              {aboutPage.hero.titleLine1}
-              <span className="mt-2 block text-white/90">{aboutPage.hero.titleLine2}</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-white/70">{aboutPage.hero.description}</p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Button size="lg" asChild>
-                <Link href="/book-consultation/#consultation">Book Consultation</Link>
-              </Button>
-              <Button size="lg" variant="secondary" asChild>
-                <Link href="/#assessment">Request Assessment</Link>
-              </Button>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <AboutHeroVisual />
-          </Reveal>
+          <Reveal className="min-w-0">
+  <span className="inline-flex items-center rounded-full border border-[#FF6B2C]/35 bg-[#FF6B2C]/10 px-4 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-[#FF9A5C]">
+    {aboutPage.hero.badge}
+  </span>
+  <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
+    {aboutPage.hero.titleLine1}
+    <span className="mt-2 block text-white/90">{aboutPage.hero.titleLine2}</span>
+  </h1>
+  <p className="mt-5 max-w-xl text-lg leading-8 text-white/70">{aboutPage.hero.description}</p>
+  <div className="mt-8 flex flex-wrap gap-4">
+    <Button size="lg" asChild>
+      <Link href="/book-consultation/#consultation">Book Consultation</Link>
+    </Button>
+    <Button size="lg" variant="secondary" asChild>
+      <Link href="/#assessment">Request Assessment</Link>
+    </Button>
+  </div>
+</Reveal>
+<Reveal delay={0.1} className="min-w-0">
+  <AboutHeroVisual />
+</Reveal> 
         </div>
       </section>
 

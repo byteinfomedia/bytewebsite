@@ -49,14 +49,26 @@ export function TechSolutionsPage() {
         </div>
       </section>
 
-      <section className="section-enterprise branding-surface-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading title={overview.title} centered={false} flushTitle />
-          <Reveal>
-            <p className="max-w-3xl text-base leading-8 text-[#334155] sm:text-lg">{overview.description}</p>
-          </Reveal>
-        </div>
-      </section>
+    <section className="section-enterprise branding-surface-white">
+  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+      <div>
+        <SectionHeading title={overview.title} centered={false} flushTitle />
+        <Reveal>
+          <p className="max-w-3xl text-base leading-8 text-[#334155] sm:text-lg">{overview.description}</p>
+        </Reveal>
+      </div>
+      <Reveal delay={0.08} className="flex w-full items-start justify-center overflow-hidden rounded-2xl">
+        <img
+          src={overview.image} 
+          alt={overview.imageAlt}
+          style={{ height: "300px" }} 
+          className="w-auto max-w-full object-contain"
+        />
+      </Reveal>
+    </div>
+  </div>
+</section> 
 
       <section className="section-enterprise branding-surface-muted">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -83,7 +95,7 @@ export function TechSolutionsPage() {
       <section id="tech-services" className="section-enterprise branding-surface-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <BrandingSectionHeading>{services.title}</BrandingSectionHeading>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4"> 
             {services.items.map((item, index) => (
               <ServiceImageCard key={item.title} {...item} index={index} learnMoreHref={item.href} />
             ))}

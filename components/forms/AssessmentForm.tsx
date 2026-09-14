@@ -26,12 +26,12 @@ export type AssessmentFormProps = {
 };
 
 export function AssessmentForm({
-  className,
+  className, 
   idPrefix = "assessment",
   variant = "light",
-  title = "Request Free Cloud Assessment",
+  title = "Request Free Assessment",
   description = "Tell us about your environment and business goals. Our consultants will respond with a practical roadmap.",
-  submitLabel = "Request Free Cloud Assessment",
+  submitLabel = "Request Free Assessment",
   showPreferredContact = false,
   showPriorityBadge = true,
   showServiceField = true,
@@ -231,7 +231,8 @@ export function AssessmentForm({
             id={`${idPrefix}-message`}
             name="message"
             rows={compact ? 2 : 4}
-            placeholder="Tell us about your cloud, DevOps, security, or AI requirements."
+placeholder={"Cloud, DevOps, Security, AI or Digital Marketing.\nTell Us, Trust Us."}   
+// Tell us about your
             className={cn(
               inputClass,
               compact &&
@@ -266,7 +267,28 @@ export function AssessmentForm({
         >
           {message}
         </p>
-      )}
+      )} <br /> <br /> <br /> <br />   
+      
+
+
+    <div className="relative mb-5 flex w-full justify-center">
+  <div className="relative inline-block text-left leading-[0.95]">
+    <span className="block -ml-45 text-5xl font-black uppercase tracking-tight text-[#0A0F1C]/30 lg:text-6xl">
+      Reach
+    </span>
+    <span className="block -ml-44 text-5xl font-black uppercase tracking-tight text-[#0A0F1C]/80 lg:text-6xl">
+      Trust
+    </span>
+
+    <span
+      className="absolute left-[210%] top-1/2 -translate-y-1/2 text-5xl font-black uppercase tracking-tight text-[#0A0F1C]/80 lg:text-9xl"
+    >
+      Us
+    </span>
+  </div>
+</div> 
+
     </form>
+    
   );
 }

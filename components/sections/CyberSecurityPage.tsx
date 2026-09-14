@@ -22,7 +22,7 @@ export function CyberSecurityPage() {
             className="h-full min-h-full w-full min-w-full object-cover object-center"
           />
         </div>
-        <div className="absolute inset-0 bg-[#0A0F1C]/65" aria-hidden />
+        <div className="absolute inset-0 bg-[#0A0F1C]/6" aria-hidden />
         <div
           className="absolute inset-0 bg-gradient-to-r from-[#0A0F1C]/85 via-[#0A0F1C]/55 to-[#0A0F1C]/35"
           aria-hidden

@@ -1,11 +1,14 @@
 import { company } from "@/data/site";
 import { cn } from "@/lib/utils";
 
+const latitude = 28.577272509099714;
+const longitude = 77.04582771399284;
+
 const mapQuery = encodeURIComponent(
-  "Byte Infomedia, First Floor, Plot No. 27, Sector 19, Nanda Enclave, Dwarka, Delhi 110075",
+  "Byte Infomedia, First Floor, Plot No. 27, Sector 19, Nanda Enclave, Dwarka, Delhi 110075"
 );
 
-const mapEmbedSrc = `https://maps.google.com/maps?q=${mapQuery}&hl=en&z=15&output=embed`;
+const mapEmbedSrc = `https://maps.google.com/maps?q=${mapQuery}&ll=${latitude},${longitude}&hl=en&z=15&output=embed`; 
 
 export function ContactMap({ className }: { className?: string }) {
   return (
@@ -25,4 +28,5 @@ export function ContactMap({ className }: { className?: string }) {
       />
     </div>
   );
-}
+} 
+

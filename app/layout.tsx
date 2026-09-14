@@ -33,7 +33,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.byteinfomedia.com"),
   title: {
-    default: "BYTEINFOMEDIA | Cloud, DevOps & Security Consulting",
+    default: "BYTE INFOMEDIA | Cloud, DevOps, Security & Digital Marketing ", 
     template: "%s | BYTEINFOMEDIA",
   },
   description: company.description,

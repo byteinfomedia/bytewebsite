@@ -14,11 +14,11 @@ const blogsHref = "/blogs/";
 const navLinkClass = (active: boolean) =>
   cn(
     "rounded-lg px-4 py-2.5 text-base font-semibold transition",
-    active ? "text-[#FF6B2C]" : "text-[#0A0F1C]/80 hover:text-[#0A0F1C]",
-  );
-
+    active ? "text-[#FF6B2C]" : "text-[#0A0F1C]/80 hover:text-[#FF6B2C]",
+  ); 
 function NavDropdown({
   label,
+  href,
   items,
   isActiveGroup,
   menuRef,
@@ -26,15 +26,24 @@ function NavDropdown({
   onOpenChange,
 }: {
   label: string;
+  href: string;
   items: readonly { label: string; href: string }[];
   isActiveGroup: boolean;
   menuRef: React.RefObject<HTMLDivElement | null>;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
-  const pathname = usePathname();
-  const isActive = (href: string) => pathname.startsWith(href.replace(/\/$/, ""));
+ const pathname = usePathname();
 
+const normalizePath = (path: string) =>
+  path.replace(/\/+$/, "") || "/";
+
+const isActive = (itemHref: string) => {
+  const currentPath = normalizePath(pathname);
+  const targetPath = normalizePath(itemHref);
+
+  return currentPath === targetPath || currentPath.startsWith(`${targetPath}/`);
+}; 
   return (
     <div
       ref={menuRef}
@@ -42,19 +51,26 @@ function NavDropdown({
       onMouseEnter={() => onOpenChange(true)}
       onMouseLeave={() => onOpenChange(false)}
     >
-      <button
-        type="button"
+      <div
         className={cn(
-          "inline-flex items-center gap-1 rounded-lg px-4 py-2.5 text-base font-semibold transition",
+          "inline-flex items-center gap-1 rounded-lg text-base font-semibold transition",
           isActiveGroup || open ? "text-[#FF6B2C]" : "text-[#0A0F1C]/80 hover:text-[#0A0F1C]",
         )}
-        aria-expanded={open}
-        aria-haspopup="true"
-        onClick={() => onOpenChange(!open)}
       >
-        {label}
-        <ChevronDown className={cn("h-4 w-4 transition-transform duration-200", open && "rotate-180")} aria-hidden />
-      </button>
+        <Link href={href} className="rounded-lg py-2.5 pl-4">
+          {label}
+        </Link>
+        <button
+          type="button"
+          className="py-2.5 pr-4"
+          aria-expanded={open}
+          aria-haspopup="true"
+          aria-label={`Toggle ${label} menu`}
+          onClick={() => onOpenChange(!open)}
+        >
+          <ChevronDown className={cn("h-4 w-4 transition-transform duration-200", open && "rotate-180")} aria-hidden />
+        </button>
+      </div>
 
       <div
         className={cn(
@@ -73,9 +89,11 @@ function NavDropdown({
               scroll
               role="menuitem"
               className={cn(
-                "block px-4 py-2.5 text-base font-semibold transition",
-                isActive(item.href) ? "text-[#FF6B2C]" : "text-[#0A0F1C]/80 hover:bg-[#F8F9FC] hover:text-[#0A0F1C]",
-              )}
+  "block px-4 py-2.5 text-base font-semibold transition",
+  isActive(item.href)
+    ? "text-[#FF6B2C] bg-[#dfdfe6]" 
+    : "text-[#0A0F1C]/80 hover:bg-[#dfdfe6] hover:text-[#FF6B2C]",
+)} 
             >
               {item.label}
             </Link>
@@ -141,13 +159,13 @@ export function SiteHeader() {
 
   return (
     <header
-      className={cn(
-        "sticky top-0 z-50 border-b transition-all duration-300",
-        scrolled
-          ? "border-[#0A0F1C]/10 bg-white/85 shadow-[0_8px_32px_rgba(10,15,28,0.08)] backdrop-blur-xl"
-          : "border-[#0A0F1C]/6 bg-white/95 shadow-[0_4px_24px_rgba(10,15,28,0.04)] backdrop-blur-md",
-      )}
-    >
+  className={cn(
+    "sticky top-0 z-50 border-b transition-all duration-300",
+    scrolled
+  ? "border-[#0A0F1C]/10 bg-white shadow-[0_8px_32px_rgba(10,15,28,0.08)] backdrop-blur-xl"
+  : "border-[#0A0F1C]/6 bg-white shadow-[0_4px_24px_rgba(10,15,28,0.04)] backdrop-blur-md"    
+  )}
+> 
       <div className="mx-auto flex h-[95px] max-w-7xl items-center px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
@@ -163,30 +181,52 @@ export function SiteHeader() {
 
         <div className="ml-auto flex items-center gap-6 lg:gap-8 xl:gap-10">
           <nav className="hidden items-center gap-1 lg:flex xl:gap-2" aria-label="Main">
+            
             <NavDropdown
-              label="Digital Marketing"
-              items={brandingServiceNav}
-              isActiveGroup={brandingActive}
-              menuRef={brandingMenuRef}
-              open={brandingOpen}
-              onOpenChange={setBrandingOpen}
-            />
-            <NavDropdown
-              label="Tech Solutions"
-              items={techSolutionsServiceNav}
-              isActiveGroup={techActive}
-              menuRef={techMenuRef}
-              open={techOpen}
-              onOpenChange={setTechOpen}
-            />
-            <Link href={blogsHref} className={navLinkClass(pathname.startsWith("/blogs"))}>
-              Blogs
-            </Link>
-          </nav>
+  label="Tech Solutions"
+  href="/tech-solutions/"
+  items={techSolutionsServiceNav}
+  isActiveGroup={techActive}
+  menuRef={techMenuRef}
+  open={techOpen}
+  onOpenChange={setTechOpen}
+/>
 
-          <div className="hidden shrink-0 lg:block">
-            <BookConsultationButton size="md" />
-          </div>
+            <NavDropdown
+  label="Digital Marketing"
+  href="/digital-marketing/"
+  items={brandingServiceNav}
+  isActiveGroup={brandingActive}
+  menuRef={brandingMenuRef}
+  open={brandingOpen}
+  onOpenChange={setBrandingOpen}
+/>  
+
+           <Link
+  href={blogsHref}
+  className={cn(
+    "rounded-lg px-4 py-2.5 text-base font-semibold transition-colors",
+    pathname.startsWith("/blogs")
+      ? "text-[#FF6B2C]"
+      : "text-[#0A0F1C]/80"
+  )}
+  onMouseEnter={(e) => {
+    e.currentTarget.style.color = "#FF6B2C";
+  }}
+  onMouseLeave={(e) => {
+    if (!pathname.startsWith("/blogs")) {
+      e.currentTarget.style.color = "";
+    }
+  }}
+>
+  Blogs
+</Link>  
+
+
+          </nav>
+<div className="hidden shrink-0 lg:block">
+  <BookConsultationButton key={pathname} attentionPulse size="md" />
+</div> 
 
           <button
             type="button"
@@ -203,6 +243,42 @@ export function SiteHeader() {
       {open && (
         <div className="border-t border-[#0A0F1C]/8 bg-white/95 px-4 py-4 backdrop-blur-xl lg:hidden">
           <div className="mx-auto grid max-w-7xl gap-1">
+             <div className="rounded-xl">
+              <button
+                type="button"
+                className={cn(
+                  "flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-base font-semibold hover:bg-[#F8F9FC]",
+                  techActive || mobileTechOpen ? "text-[#FF6B2C]" : "text-[#0A0F1C]",
+                )}
+                aria-expanded={mobileTechOpen}
+                onClick={() => setMobileTechOpen((value) => !value)}
+              >
+                Tech Solutions
+                <ChevronDown
+                  className={cn("h-5 w-5 transition-transform duration-200", mobileTechOpen && "rotate-180")}
+                  aria-hidden
+                />
+              </button>
+              {mobileTechOpen && (
+                <div className="grid gap-0.5 pb-1 pl-2">
+                  {techSolutionsServiceNav.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      scroll
+                      onClick={() => setOpen(false)}
+                      className={cn(
+                        "rounded-lg px-4 py-2.5 text-base font-semibold hover:bg-[#F8F9FC]",
+                        pathname.startsWith(item.href.replace(/\/$/, "")) ? "text-[#FF6B2C]" : "text-[#0A0F1C]/80",
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <div className="rounded-xl">
               <button
                 type="button"
@@ -239,42 +315,7 @@ export function SiteHeader() {
               )}
             </div>
 
-            <div className="rounded-xl">
-              <button
-                type="button"
-                className={cn(
-                  "flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-base font-semibold hover:bg-[#F8F9FC]",
-                  techActive || mobileTechOpen ? "text-[#FF6B2C]" : "text-[#0A0F1C]",
-                )}
-                aria-expanded={mobileTechOpen}
-                onClick={() => setMobileTechOpen((value) => !value)}
-              >
-                Tech Solutions
-                <ChevronDown
-                  className={cn("h-5 w-5 transition-transform duration-200", mobileTechOpen && "rotate-180")}
-                  aria-hidden
-                />
-              </button>
-              {mobileTechOpen && (
-                <div className="grid gap-0.5 pb-1 pl-2">
-                  {techSolutionsServiceNav.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      scroll
-                      onClick={() => setOpen(false)}
-                      className={cn(
-                        "rounded-lg px-4 py-2.5 text-base font-semibold hover:bg-[#F8F9FC]",
-                        pathname.startsWith(item.href.replace(/\/$/, "")) ? "text-[#FF6B2C]" : "text-[#0A0F1C]/80",
-                      )}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
+           
             <Link
               href={blogsHref}
               onClick={() => setOpen(false)}

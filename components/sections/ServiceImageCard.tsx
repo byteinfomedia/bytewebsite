@@ -32,7 +32,7 @@ export function ServiceImageCard({
       whileHover={{ y: -4 }}
       className="enterprise-card group flex h-full flex-col overflow-hidden rounded-[1.5rem]"
     >
-      <div className="relative aspect-[16/10] shrink-0 overflow-hidden">
+      <div className="relative aspect-[24/10] shrink-0 overflow-hidden">
         <img
           src={image}
           alt={imageAlt}

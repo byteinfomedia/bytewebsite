@@ -37,15 +37,10 @@ export function HomeHero() {
   const slide = heroBannerSlides[activeIndex];
 
   return (
-    <section
-      className="relative w-full overflow-hidden"
-      style={{ height: "min(572px, 72vh)", minHeight: "475px", maxHeight: "590px" }}
-      aria-label="Homepage hero"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocusCapture={() => setIsPaused(true)}
-      onBlurCapture={() => setIsPaused(false)}
-    >
+   <section
+  className="relative w-full overflow-hidden py-10 sm:h-[min(572px,72vh)] sm:py-0 sm:max-h-[590px]"
+  style={{ minHeight: "475px" }} 
+>
       <div className="absolute inset-0 w-full" aria-hidden>
         {heroBannerSlides.map((item, index) => (
           <div
@@ -69,12 +64,13 @@ export function HomeHero() {
             </div>
             {/* Lighter gradient: readable left ~42%, clear image right ~58% */}
             <div className="absolute inset-0 bg-gradient-to-r from-[#0B1220]/88 from-0% via-[#0B1220]/58 via-[36%] via-[#0B1220]/22 via-[48%] to-transparent to-[62%]" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220]/28 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220]/28 via-transparent to-transparent" /> 
+<div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#0B1220]" /> 
           </div>
         ))}
       </div>
 
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl items-center px-4 pl-16 pr-16 sm:px-6 sm:pl-20 sm:pr-20 lg:px-8 lg:pl-24 lg:pr-24">
         <div className="w-full lg:w-[43%] lg:max-w-[32rem] lg:pr-4">
           <AnimatePresence mode="wait">
             <motion.div
@@ -98,9 +94,9 @@ export function HomeHero() {
 
               <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <Button
-                  size="lg"
+                  size="lg" 
                   className="min-h-[48px] bg-[#FF6B1A] shadow-[0_12px_40px_rgba(255,107,26,0.35)] hover:bg-[#ff7a2e]"
-                  asChild
+                  asChild 
                 >
                   <Link href="/book-consultation/">Book Consultation</Link>
                 </Button>

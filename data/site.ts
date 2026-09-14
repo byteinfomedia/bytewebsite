@@ -29,9 +29,10 @@ export const company = {
 
 export const serviceNav = [
   { label: "Cloud Services", href: "/cloud-services/" },
-  { label: "Managed Services", href: "/managed-services/" },
   { label: "Cyber Security", href: "/cyber-security/" },
-  { label: "Generative AI", href: "/generative-ai/" },
+  { label: "Generative AI", href: "/generative-ai/" }, 
+  { label: "Managed Services", href: "/managed-services/" },
+
 ] as const;
 
 export const techSolutionsServiceNav = serviceNav;
@@ -41,6 +42,7 @@ export const brandingServiceNav = [
   { label: "SEO", href: "/search-engine-optimization/" },
   { label: "Content Writing", href: "/content-writing/" },
   { label: "Social Media Marketing", href: "/social-media-marketing/" },
+  { label: "Performance Marketing", href: "/performance-marketing/" },
 ] as const;
 
 export const headerNav = [

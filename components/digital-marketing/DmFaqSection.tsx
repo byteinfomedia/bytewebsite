@@ -1,6 +1,5 @@
 "use client";
 
-import { DmFaqSplineBackground } from "@/components/digital-marketing/DmFaqSplineBackground";
 import { DmNumberedFaq } from "@/components/digital-marketing/DmNumberedFaq";
 
 export function DmFaqSection({
@@ -15,17 +14,19 @@ export function DmFaqSection({
   return (
     <section
       id="dm-faq"
-      className="dm-section dm-faq-section"
+      className="dm-faq-section"
       aria-labelledby="dm-faq-heading"
     >
-      <DmFaqSplineBackground />
-      <div className="dm-faq-spline-overlay" aria-hidden />
+      <div className="grid grid-cols-1 lg:grid-cols-2 lg:min-h-[450px]">
+        <div className="relative hidden min-h-[420px] lg:block" aria-hidden>
+          <img
+            src="/images/faq-background.jpg"
+            alt=""
+className="absolute inset-0 h-full w-full object-fill"          />  
+        </div>
 
-      <div className="dm-container dm-faq-section__content">
-        <div className="faq-container grid gap-4 lg:grid-cols-2 lg:items-stretch lg:gap-6">
-          <div className="hidden lg:block pointer-events-none" aria-hidden />
-
-          <div className="faq-content">
+        <div className="flex items-center bg-gradient-to-br from-[#999999] via-[#03045e] to-[#999999] px-4 py-12 sm:px-6 lg:px-14 lg:py-16">
+          <div className="faq-content w-full max-w-xl">
             <h2 id="dm-faq-heading" className="dm-heading dm-heading--xl dm-faq-section__heading">
               {title}
             </h2>

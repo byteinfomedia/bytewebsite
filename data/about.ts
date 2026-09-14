@@ -12,11 +12,11 @@ import {
 
 export const aboutPage = {
   hero: {
-    badge: "ABOUT BYTEINFOMEDIA",
+    badge: "ABOUT BYTE INFOMEDIA",
     titleLine1: "Transforming Technology & Digital Growth",
-    titleLine2: "For Modern Businesses",
+    titleLine2: "For Modern Businesses", 
     description:
-      "BYTEINFOMEDIA helps organizations modernize cloud, DevOps, cybersecurity, and AI while driving website development, SEO, content writing, social media marketing, and digital marketing growth.",
+      "BYTE INFOMEDIA helps organizations modernize cloud, DevOps, cybersecurity, and AI while driving website development, SEO, content writing, social media marketing, and digital marketing growth.",
   },
   heroImage: {
     src: "/images/about/hero-enterprise.jpg",
@@ -31,7 +31,7 @@ export const aboutPage = {
     body: "Our vision is to become a trusted partner for businesses worldwide by delivering technology transformation and digital growth solutions that create long-term value for our clients.",
   },
   whyChooseDescription:
-    "BYTEINFOMEDIA delivers cloud consulting, managed services, cybersecurity, website development, SEO, and digital marketing solutions that help modern businesses grow with confidence.",
+    "BYTE INFOMEDIA delivers cloud consulting, managed services, cybersecurity, website development, SEO, and digital marketing solutions that help modern businesses grow with confidence.",
   whyChoose: [
     {
       title: "Cloud Consulting",

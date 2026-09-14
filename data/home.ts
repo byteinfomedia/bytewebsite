@@ -61,6 +61,18 @@ export const aboutByteInfomediaSection = {
 };
 
 export const homeServiceCategories = [
+  
+  {
+    title: "Tech Solutions",
+    description:
+      "Modernize infrastructure with cloud consulting, managed operations, cybersecurity, and enterprise technology services built for scale.",
+    image: homeImages.cloudServices,
+    imageAlt: "Enterprise cloud infrastructure and technology operations",
+    href: "/tech-solutions/",
+    cta: "Explore Tech Solutions",
+    blurbackground: true,
+  },
+
   {
     title: "Digital Marketing",
     description:
@@ -70,15 +82,7 @@ export const homeServiceCategories = [
     href: "/digital-marketing/",
     cta: "Explore Digital Marketing",
   },
-  {
-    title: "Tech Solutions",
-    description:
-      "Modernize infrastructure with cloud consulting, managed operations, cybersecurity, and enterprise technology services built for scale.",
-    image: homeImages.cloudServices,
-    imageAlt: "Enterprise cloud infrastructure and technology operations",
-    href: "/tech-solutions/",
-    cta: "Explore Tech Solutions",
-  },
+  
 ] as const;
 
 export const servicesSection = {
@@ -150,17 +154,18 @@ export const marketingServiceOverview = [
 
 export const growYourBusinessSection = {
   titleLine1: "We Can Help You Grow",
-  titleLine2: "Your Business",
+  titleLine2: "Your Business", 
   description:
     "Byte Infomedia delivers enterprise-grade Cloud, DevOps, Cybersecurity, AI Solutions, Website Development, SEO, and Digital Marketing—helping organizations modernize infrastructure, strengthen security, and grow their digital presence with confidence.",
   stats: [
-    { value: "150+", label: "Projects Delivered" },
+    { value: "80+", label: "Projects Delivered" },
     { value: "100+", label: "Happy Clients" },
-    { value: "250+", label: "Cloud Deployments" },
+    { value: "250+", label: "Deployments" },
     { value: "24/7", label: "Support Availability" },
     { value: "98%", label: "Customer Satisfaction" },
   ],
-};
+}; 
+
 
 export const partnersSection = {
   title: "Trusted Technology Partners",
@@ -184,11 +189,11 @@ export const technologyPartners = [
     logo: "/images/partners/gcp.svg",
     logoAlt: "Google Cloud Platform (GCP) logo",
   },
-  {
-    name: "Oracle Cloud",
-    logo: "/images/partners/oracle.svg",
-    logoAlt: "Oracle Cloud logo",
-  },
+  // {
+  //   name: "Oracle Cloud",
+  //   logo: "/images/partners/oracle.svg",
+  //   logoAlt: "Oracle Cloud logo",
+  // }, 
 ] as const;
 
 export const whySection = {
@@ -207,4 +212,5 @@ export const capabilityCards = [
   { title: "Generative AI", description: "AI strategy, LLM integration, and enterprise automation." },
   { title: "Enterprise Support", description: "Dedicated consulting for leadership and technical teams." },
   { title: "Cloud Optimization", description: "FinOps, rightsizing, and cost governance across your cloud estate." },
-];
+]; 
+

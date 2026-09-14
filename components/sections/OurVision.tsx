@@ -6,22 +6,22 @@ import { Reveal, RevealItem, RevealStagger } from "@/components/motion/Reveal";
 export function OurVision() {
   return (
     <section
-      className="relative overflow-hidden py-8 md:py-10 lg:py-11"
+      className="relative overflow-hidden py-8 md:py-10 lg:py-11" 
       aria-labelledby="our-vision-heading"
     >
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#F8FAFC] via-white to-[#FFF5EF]"
+className="pointer-events-none absolute inset-0 bg-[#F1F1F1]" 
         aria-hidden
-      />
+      /> 
       <div
-        className="pointer-events-none absolute -right-32 top-0 h-56 w-56 rounded-full bg-[#FF6B1A]/8 blur-3xl"
+        className="pointer-events-none absolute -right-32 top-0 h-56 w-56 rounded-full bg-[#f1f1f1]/8 blur-3xl"
         aria-hidden
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
           <Reveal className="order-2 lg:order-1">
-            <div className="group relative overflow-hidden rounded-[1.75rem] border border-[#0B1220]/10 shadow-[0_24px_64px_rgba(11,18,32,0.12)]">
+            <div className="group relative overflow-hidden rounded-[1.75rem]">    
               <img
                 src={visionSection.image}
                 alt={visionSection.imageAlt}

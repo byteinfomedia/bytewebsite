@@ -13,7 +13,7 @@ export const digitalMarketingPage = {
     title: "Driving Measurable Growth Through Strategy, Creativity & Performance",
     description:
       "Byte Infomedia is a full-service digital marketing agency built for brands that demand results. We engineer high-performance campaigns across SEO, Google Ads, social media marketing, and website development — combining data, creativity, and conversion strategy to generate qualified leads and maximize ROI at every stage of growth.",
-    image: `${img}/why-byte-growth.webp`,
+    image: `${img}/why-byte-growth.jpg`,
     imageAlt:
       "Digital marketing team collaborating in a modern office while reviewing SEO analytics, campaign performance dashboards, and growth reports",
     trustIndicators: [
@@ -146,10 +146,10 @@ export const digitalMarketingPage = {
       },
       {
         id: "analytics",
-        title: "Analytics & Reporting",
+        title: "Performance Marketing",
         description:
           "Track performance, analyze data, and make smarter marketing decisions.",
-        href: "/book-consultation/",
+        href: "/performance-marketing/",
         image: `${svc}/analytics.webp`,
         imageAlt: "Analytics dashboard illustration with charts, pie graphs and reporting metrics",
       },
@@ -178,19 +178,19 @@ export const digitalMarketingPage = {
       },
       {
         number: "04",
-        shortLabel: "Live",
-        title: "Optimization & Growth",
+        shortLabel: "Live", 
+        title: "Optimization & Growth", 
         description: "Continuous analytics, testing, and scaling of what drives the best results.",
       },
     ],
-  },
+  }, 
   results: {
     title: "Results That Speak",
     metrics: [
-      { value: 100, suffix: "+", label: "Projects Delivered" },
+      { value: 50, suffix: "+", label: "Projects Delivered" },
       { value: 95, suffix: "%", label: "Client Satisfaction" },
       { value: 300, suffix: "%", label: "Average Growth" },
-      { value: 50, suffix: "+", label: "Active Campaigns" },
+      { value: 40, suffix: "+", label: "Active Campaigns" },
       { value: 1000, suffix: "+", label: "Qualified Leads Generated" },
       { value: null as number | null, display: "24/7", label: "Expert Support" },
     ],

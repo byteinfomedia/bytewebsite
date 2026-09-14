@@ -111,7 +111,10 @@ export function BrandingProcessSection({
         </div>
 
         <div className="mt-14 hidden lg:block">
-          <ChevronProcessTimeline steps={steps.map((s) => ({ title: s.title, description: s.description }))} />
+          <ChevronProcessTimeline
+            steps={steps.map((s) => ({ title: s.title, description: s.description }))}
+            heading={title}
+          />
         </div>
       </div>
     </section>

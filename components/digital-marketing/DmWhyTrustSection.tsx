@@ -31,15 +31,17 @@ export function DmWhyTrustSection({
     <section
       id="dm-why"
       className="dm-section dm-why-trust dm-why-trust--compact relative"
-      style={{ background: "#060B23" }}
-      aria-labelledby="dm-why-heading"
+style={{
+        background:
+          "linear-gradient(to bottom right, #999999, #1a1c68, #999999)",
+      }}      aria-labelledby="dm-why-heading"
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_40%,rgba(255,107,53,0.08),transparent_50%)]" aria-hidden />
 
       <div className="dm-container relative">
         <div className="grid items-center gap-5 lg:grid-cols-2 lg:gap-6">
           <div className="dm-why-image dm-why-image--clear group overflow-hidden rounded-3xl">
-            <div className="relative aspect-[4/3] max-h-[358px] overflow-hidden lg:aspect-[5/4] lg:max-h-[403px]">
+            <div className="relative aspect-[4/3] max-h-[358px] overflow-hidden lg:aspect-[6/4] lg:max-h-[403px]">
               <img
                 src={image}
                 alt={imageAlt}

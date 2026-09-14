@@ -23,7 +23,7 @@ const STEP_ICONS = [
   [TrendingUp] as LucideIcon[],
 ] as const;
 
-const STEP_OFFSETS = [24, 18, 24, -24] as const;
+const STEP_OFFSETS = [0, 0, 0, 0] as const;
 
 function StepIcons({ icons }: { icons: readonly LucideIcon[] }) {
   if (icons.length === 1) {

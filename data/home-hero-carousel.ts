@@ -68,5 +68,7 @@ export const heroCloudPartners = [
     logoAlt: "Microsoft logo",
   },
   { name: "Google Cloud", logo: "/images/partners/gcp.svg", logoAlt: "Google Cloud Platform logo" },
-  { name: "Oracle Cloud", logo: "/images/partners/oracle.svg", logoAlt: "Oracle Cloud logo" },
+ // { name: "Oracle Cloud", logo: "/images/partners/oracle.svg", logoAlt: "Oracle Cloud logo" },
 ] as const;
+
+

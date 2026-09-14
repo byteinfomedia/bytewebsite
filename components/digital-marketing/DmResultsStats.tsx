@@ -1,6 +1,9 @@
 "use client";
 
-import { DmAnimatedCounter, type CounterStat } from "@/components/digital-marketing/DmAnimatedCounter";
+import {
+  DmAnimatedCounter,
+  type CounterStat,
+} from "@/components/digital-marketing/DmAnimatedCounter";
 
 export function DmResultsStats({
   title,
@@ -12,14 +15,21 @@ export function DmResultsStats({
   return (
     <section
       className="dm-section dm-results-stats dm-results-stats--compact relative"
-      style={{ background: "#060B23" }}
+      style={{
+        background:"#8c8e8b4c"}}
       aria-labelledby="dm-results-heading"
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(255,107,53,0.1),transparent_58%)]" aria-hidden />
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(255,107,53,0.1),transparent_58%)]"
+        aria-hidden
+      />
 
       <div className="dm-container relative">
         <div className="mx-auto mb-4 max-w-3xl text-center">
-          <h2 id="dm-results-heading" className="dm-heading dm-heading--xl text-white">
+          <h2
+            id="dm-results-heading"
+            className="dm-heading dm-heading--xl text-white"
+          >
             {title}
           </h2>
         </div>
@@ -41,4 +51,4 @@ export function DmResultsStats({
       </div>
     </section>
   );
-}
+} 

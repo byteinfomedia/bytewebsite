@@ -15,7 +15,7 @@ const Spline = dynamic(() => import("@splinetool/react-spline"), {
 
 function DmFaqSplineBackgroundInner() {
   const { ref: viewportRef, inView } = useInView<HTMLDivElement>({
-    rootMargin: "320px 0px",
+    rootMargin: "100px 0px", 
     threshold: 0.01,
   });
   const coverRef = useRef<HTMLDivElement>(null);
@@ -24,23 +24,32 @@ function DmFaqSplineBackgroundInner() {
   const shouldMount = inView;
 
   useEffect(() => {
-    const cover = coverRef.current;
-    if (!cover || !shouldMount) return;
+  const cover = coverRef.current;
+  if (!cover || !shouldMount) return;
 
-    const syncCanvasSize = () => {
+  let frame: number | null = null;
+
+  const syncCanvasSize = () => {
+    if (frame !== null) return;
+    frame = requestAnimationFrame(() => {
+      frame = null;
       const { width, height } = cover.getBoundingClientRect();
       if (width > 0 && height > 0) {
         splineRef.current?.setSize(Math.round(width), Math.round(height));
       }
-    };
+    });
+  };
 
-    syncCanvasSize();
+  syncCanvasSize();
 
-    const observer = new ResizeObserver(syncCanvasSize);
-    observer.observe(cover);
+  const observer = new ResizeObserver(syncCanvasSize);
+  observer.observe(cover);
 
-    return () => observer.disconnect();
-  }, [shouldMount]);
+  return () => {
+    observer.disconnect();
+    if (frame !== null) cancelAnimationFrame(frame);
+  };
+}, [shouldMount]);
 
   const inViewRef = useRef(inView);
 
@@ -56,6 +65,7 @@ function DmFaqSplineBackgroundInner() {
 
   const onLoad = useCallback((spline: Application) => {
     splineRef.current = spline;
+    (spline as unknown as { setPixelRatio?: (ratio: number) => void }).setPixelRatio?.(1);
     controllerRef.current?.dispose();
     controllerRef.current = lockFaqSplineScene(spline);
     controllerRef.current.setActive(inViewRef.current);
@@ -67,8 +77,8 @@ function DmFaqSplineBackgroundInner() {
         spline.setSize(Math.round(width), Math.round(height));
       }
     }
-  }, []);
-
+  }, []); 
+  
   return (
     <div ref={viewportRef} className="dm-faq-section__bg" aria-hidden>
       <div className="dm-faq-spline__stage">

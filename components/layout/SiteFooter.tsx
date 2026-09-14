@@ -26,7 +26,7 @@ export function SiteFooter() {
                 </Fragment>
               ))}
             </p>
-            <p className="mt-4 text-base leading-[1.7] text-[#0A0F1C] sm:text-[17px]">
+            <p className="mt-4 text-base leading-[1.7] text-[#0A0F1C] text-sm"> 
               Building secure, scalable, and growth-driven digital experiences through Cloud, AI, Web Development, and Digital Marketing.
             </p>
           </div>

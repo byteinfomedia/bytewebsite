@@ -133,10 +133,7 @@ export function WebsiteDevelopmentPage() {
       {/* 4. Our Process */}
       <section className="section-enterprise branding-surface-white branding-process-section">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <BrandingSectionHeading>{process.title}</BrandingSectionHeading>
-          <Reveal delay={0.06}>
-            <ChevronProcessTimeline steps={process.steps} />
-          </Reveal>
+          <ChevronProcessTimeline steps={process.steps} heading={process.title} />
         </div>
       </section>
 

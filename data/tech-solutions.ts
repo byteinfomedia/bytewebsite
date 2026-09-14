@@ -10,12 +10,14 @@ export const techSolutionsPage = {
       "From cloud consulting and migration to managed operations and cybersecurity, we help organizations modernize infrastructure, reduce risk, and operate with confidence.",
     image: "/images/tech-solutions/hero-enterprise-tech.jpg",
     imageAlt: "Premium enterprise cloud infrastructure with glowing digital network connections in dark navy and blue tones",
-  },
+  }, 
   overview: {
-    title: "Overview",
-    description:
-      "Byte Infomedia delivers end-to-end technology services for businesses that need reliable cloud platforms, proactive operations, and enterprise-grade security. Our consultants design, deploy, and manage solutions across AWS and modern cloud ecosystems — so your teams can focus on growth instead of infrastructure complexity.",
-  },
+  title: "Overview",
+  description:
+    "Byte Infomedia delivers end-to-end technology services for businesses that need reliable cloud platforms, proactive operations, and enterprise-grade security. Our consultants design, deploy, and manage solutions across AWS and modern cloud ecosystems — so your teams can focus on growth instead of infrastructure complexity.",
+  image: "/images/tech-solutions/tech-solutions-overview-gif.gif",
+  imageAlt: "Tech solutions overview animation",
+},  
   benefits: {
     title: "Why Choose Tech Solutions",
     items: [
@@ -26,7 +28,7 @@ export const techSolutionsPage = {
       {
         title: "Always-On Operations",
         description: "24×7 monitoring, incident response, and managed services that keep systems running.",
-      },
+      },  
       {
         title: "Enterprise Security",
         description: "Protect data and infrastructure with assessments, compliance, and threat visibility.",
@@ -38,8 +40,8 @@ export const techSolutionsPage = {
     ],
   },
   services: {
-    title: "Explore Our Tech Services",
-    items: [
+    title: "Explore Our Tech Services ", 
+    items: [ 
       {
         title: "Cloud Services",
         description: "AWS consulting, migration, modernization, cloud security and cost optimization.",
@@ -47,13 +49,7 @@ export const techSolutionsPage = {
         imageAlt: "Enterprise cloud infrastructure and computing",
         href: "/cloud-services/",
       },
-      {
-        title: "Managed Services",
-        description: "24×7 monitoring, incident response and cloud operations.",
-        image: homeImages.managedServices,
-        imageAlt: "Enterprise operations and IT management",
-        href: "/managed-services/",
-      },
+      
       {
         title: "Cyber Security",
         description: "Security assessments, compliance, threat detection and cloud hardening.",
@@ -68,6 +64,13 @@ export const techSolutionsPage = {
         imageAlt: "Generative AI and enterprise automation",
         href: "/generative-ai/",
       },
+      {
+        title: "Managed Services",
+        description: "24×7 monitoring, incident response and cloud operations.",
+        image: homeImages.managedServices,
+        imageAlt: "Enterprise operations and IT management",
+        href: "/managed-services/",
+      },  
     ],
   },
   cta: {
