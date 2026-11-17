@@ -74,7 +74,7 @@ export const homeServiceCategories = [
   },
 
   {
-    title: "Digital Marketing",
+    title: "Marketing Solutions",
     description:
       "Grow visibility, generate leads, and build your brand with SEO, social media, content marketing, and high-converting websites.",
     image: "/images/home/about-highlights/digital-marketing.jpg",

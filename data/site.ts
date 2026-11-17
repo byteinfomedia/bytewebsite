@@ -39,7 +39,7 @@ export const techSolutionsServiceNav = serviceNav;
 
 export const brandingServiceNav = [
   { label: "Website Development", href: "/website-development/" },
-  { label: "SEO", href: "/search-engine-optimization/" },
+  // { label: "SEO", href: "/search-engine-optimization/" },
   { label: "Content Writing", href: "/content-writing/" },
   { label: "Social Media Marketing", href: "/social-media-marketing/" },
   { label: "Performance Marketing", href: "/performance-marketing/" },
