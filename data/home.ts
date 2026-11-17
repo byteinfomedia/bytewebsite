@@ -158,9 +158,9 @@ export const growYourBusinessSection = {
   description:
     "Byte Infomedia delivers enterprise-grade Cloud, DevOps, Cybersecurity, AI Solutions, Website Development, SEO, and Digital Marketing—helping organizations modernize infrastructure, strengthen security, and grow their digital presence with confidence.",
   stats: [
-    { value: "80+", label: "Projects Delivered" },
-    { value: "100+", label: "Happy Clients" },
-    { value: "250+", label: "Deployments" },
+    { value: "25+", label: "Projects Delivered" },
+    { value: "40+", label: "Happy Clients" },
+    { value: "75+", label: "Deployments" },
     { value: "24/7", label: "Support Availability" },
     { value: "98%", label: "Customer Satisfaction" },
   ],
