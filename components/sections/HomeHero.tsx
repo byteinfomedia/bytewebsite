@@ -38,9 +38,9 @@ export function HomeHero() {
 
   return (
    <section
-  className="relative w-full overflow-hidden py-10 sm:h-[min(572px,72vh)] sm:py-0 sm:max-h-[590px]"
-  style={{ minHeight: "475px" }} 
+  className="relative h-[650px] w-full overflow-hidden sm:h-[min(572px,72vh)] sm:max-h-[590px]"
 >
+
       <div className="absolute inset-0 w-full" aria-hidden>
         {heroBannerSlides.map((item, index) => (
           <div
