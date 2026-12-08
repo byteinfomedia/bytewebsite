@@ -37,10 +37,9 @@ export function HomeHero() {
   const slide = heroBannerSlides[activeIndex];
 
   return (
-   <section
-  className="relative h-[650px] w-full overflow-hidden sm:h-[min(572px,72vh)] sm:max-h-[590px]"
->
-
+    <section
+      className="relative h-[560px] w-full overflow-hidden sm:h-[min(572px,72vh)] sm:max-h-[590px]"
+    >
       <div className="absolute inset-0 w-full" aria-hidden>
         {heroBannerSlides.map((item, index) => (
           <div
@@ -64,13 +63,13 @@ export function HomeHero() {
             </div>
             {/* Lighter gradient: readable left ~42%, clear image right ~58% */}
             <div className="absolute inset-0 bg-gradient-to-r from-[#0B1220]/88 from-0% via-[#0B1220]/58 via-[36%] via-[#0B1220]/22 via-[48%] to-transparent to-[62%]" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220]/28 via-transparent to-transparent" /> 
-<div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#0B1220]" /> 
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220]/28 via-transparent to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#0B1220]" />
           </div>
         ))}
       </div>
 
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl items-center px-4 pl-16 pr-16 sm:px-6 sm:pl-20 sm:pr-20 lg:px-8 lg:pl-24 lg:pr-24">
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl items-start pt-8 px-4 pl-14 pr-14 sm:items-center sm:pt-0 sm:px-6 sm:pl-20 sm:pr-20 lg:px-8 lg:pl-24 lg:pr-24">
         <div className="w-full lg:w-[43%] lg:max-w-[32rem] lg:pr-4">
           <AnimatePresence mode="wait">
             <motion.div
@@ -80,30 +79,33 @@ export function HomeHero() {
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.45, ease: "easeOut" }}
             >
-              <span className="inline-flex items-center rounded-full border border-[#FF6B1A]/80 bg-[#FF6B1A]/10 px-4 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[#FF6B1A] sm:px-5 sm:text-xs sm:tracking-[0.2em]">
+              <span className="inline-flex items-center rounded-full border border-[#FF6B1A]/80 bg-[#FF6B1A]/10 px-3.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[#FF6B1A] sm:px-5 sm:py-1.5 sm:text-xs sm:tracking-[0.2em]">
                 {slide.eyebrow}
               </span>
 
-              <h1 className="mt-4 font-[family-name:var(--font-inter)] text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.25rem]">
+              <h1 className="mt-3 font-[family-name:var(--font-inter)] text-2xl font-extrabold leading-[1.12] tracking-[-0.03em] text-white sm:mt-4 sm:text-4xl lg:text-[2.25rem]">
                 {slide.title}
               </h1>
 
-              <p className="mt-3 max-w-[36rem] text-base leading-7 text-white/90 sm:leading-8">
+              <p className="mt-2.5 max-w-[36rem] text-sm leading-6 text-white/90 sm:mt-3 sm:text-base sm:leading-8">
                 {slide.description}
               </p>
 
-              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="mt-4 flex flex-col gap-2.5 sm:mt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                 <Button
-                  size="lg" 
-                  className="min-h-[48px] bg-[#FF6B1A] shadow-[0_12px_40px_rgba(255,107,26,0.35)] hover:bg-[#ff7a2e]"
-                  asChild 
+                  size="lg"
+                  className="min-h-[42px] bg-[#FF6B1A] shadow-[0_12px_40px_rgba(255,107,26,0.35)] hover:bg-[#ff7a2e] sm:min-h-[48px]"
+                  asChild
                 >
                   <Link href="/book-consultation/">Book Consultation</Link>
                 </Button>
                 <Button
                   variant="dark"
                   size="lg"
-                  className={cn("min-h-[48px] bg-transparent font-semibold hover:bg-transparent", darkHeroLearnMoreButtonClass)}
+                  className={cn(
+                    "min-h-[42px] bg-transparent font-semibold hover:bg-transparent sm:min-h-[48px]",
+                    darkHeroLearnMoreButtonClass,
+                  )}
                   asChild
                 >
                   <Link href={slide.learnMoreHref} scroll className="!text-white hover:!text-white">
@@ -114,17 +116,17 @@ export function HomeHero() {
               </div>
 
               {slide.showCloudPartners && (
-                <div className="mt-6 border-t border-white/15 pt-5">
+                <div className="mt-4 border-t border-white/15 pt-3.5 sm:mt-6 sm:pt-5">
                   <p className="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white/55">
                     Trusted cloud platforms
                   </p>
-                  <div className="mt-3 flex flex-wrap items-center gap-4 sm:gap-5">
+                  <div className="mt-2.5 flex flex-wrap items-center gap-4 sm:mt-3 sm:gap-5">
                     {heroCloudPartners.map((partner) => (
                       <img
                         key={partner.name}
                         src={partner.logo}
                         alt={partner.logoAlt}
-                        className="h-7 w-auto max-w-[5.5rem] object-contain opacity-90 brightness-0 invert sm:h-8"
+                        className="h-6 w-auto max-w-[5.5rem] object-contain opacity-90 brightness-0 invert sm:h-8"
                       />
                     ))}
                   </div>
