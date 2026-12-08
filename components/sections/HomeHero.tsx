@@ -36,10 +36,12 @@ export function HomeHero() {
 
   const slide = heroBannerSlides[activeIndex];
 
-  return (
+      return (
     <section
-      className="relative h-[560px] w-full overflow-hidden sm:h-[min(572px,72vh)] sm:max-h-[590px]"
+      className="relative h-[560px] w-full overflow-hidden sm:h-[max(560px,72vh)] sm:max-h-[600px]"
     >
+
+
       <div className="absolute inset-0 w-full" aria-hidden>
         {heroBannerSlides.map((item, index) => (
           <div
@@ -69,7 +71,7 @@ export function HomeHero() {
         ))}
       </div>
 
-                 <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl items-center py-12 px-4 pl-14 pr-14 sm:py-0 sm:px-6 sm:pl-20 sm:pr-20 lg:px-8 lg:pl-24 lg:pr-24">
+                       <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl items-center py-12 px-4 pl-14 pr-14 sm:py-0 sm:px-6 sm:pl-20 sm:pr-20 lg:px-8 lg:pl-24 lg:pr-24">
         <div className="w-full lg:w-[43%] lg:max-w-[32rem] lg:pr-4">
           <AnimatePresence mode="wait">
             <motion.div
@@ -78,68 +80,60 @@ export function HomeHero() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.45, ease: "easeOut" }}
-              className="flex flex-col justify-center"
             >
+              <span className="inline-flex items-center rounded-full border border-[#FF6B1A]/80 bg-[#FF6B1A]/10 px-3.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[#FF6B1A] sm:px-5 sm:py-1.5 sm:text-xs sm:tracking-[0.2em]">
+                {slide.eyebrow}
+              </span>
 
-              {/* Top group: Badge + Heading + Description */}
-              <div>
-                <span className="inline-flex items-center rounded-full border border-[#FF6B1A]/80 bg-[#FF6B1A]/10 px-3.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[#FF6B1A] sm:px-5 sm:py-1.5 sm:text-xs sm:tracking-[0.2em]">
-                  {slide.eyebrow}
-                </span>
+              <h1 className="mt-3 font-[family-name:var(--font-inter)] text-2xl font-extrabold leading-[1.12] tracking-[-0.03em] text-white sm:mt-4 sm:text-4xl lg:text-[2.25rem]">
+                {slide.title}
+              </h1>
 
-                <h1 className="mt-3 font-[family-name:var(--font-inter)] text-2xl font-extrabold leading-[1.12] tracking-[-0.03em] text-white sm:mt-4 sm:text-4xl lg:text-[2.25rem]">
-                  {slide.title}
-                </h1>
+              <p className="mt-2.5 max-w-[36rem] text-sm leading-6 text-white/90 sm:mt-3 sm:text-base sm:leading-8">
+                {slide.description}
+              </p>
 
-                <p className="mt-2.5 max-w-[36rem] text-sm leading-6 text-white/90 sm:mt-3 sm:text-base sm:leading-8">
-                  {slide.description}
-                </p>
+              <div className="mt-4 flex flex-col gap-2.5 sm:mt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                <Button
+                  size="lg"
+                  className="min-h-[42px] bg-[#FF6B1A] shadow-[0_12px_40px_rgba(255,107,26,0.35)] hover:bg-[#ff7a2e] sm:min-h-[48px]"
+                  asChild
+                >
+                  <Link href="/book-consultation/">Book Consultation</Link>
+                </Button>
+                <Button
+                  variant="dark"
+                  size="lg"
+                  className={cn(
+                    "min-h-[42px] bg-transparent font-semibold hover:bg-transparent sm:min-h-[48px]",
+                    darkHeroLearnMoreButtonClass,
+                  )}
+                  asChild
+                >
+                  <Link href={slide.learnMoreHref} scroll className="!text-white hover:!text-white">
+                    Learn More
+                    <ArrowRight className="h-4 w-4 stroke-white" />
+                  </Link>
+                </Button>
               </div>
 
-              {/* Bottom group: Buttons (always pinned to the bottom on mobile) */}
-              <div>
-                <div className="mt-4 flex flex-col gap-2.5 sm:mt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-                  <Button
-                    size="lg"
-                    className="min-h-[42px] bg-[#FF6B1A] shadow-[0_12px_40px_rgba(255,107,26,0.35)] hover:bg-[#ff7a2e] sm:min-h-[48px]"
-                    asChild
-                  >
-                    <Link href="/book-consultation/">Book Consultation</Link>
-                  </Button>
-                  <Button
-                    variant="dark"
-                    size="lg"
-                    className={cn(
-                      "min-h-[42px] bg-transparent font-semibold hover:bg-transparent sm:min-h-[48px]",
-                      darkHeroLearnMoreButtonClass,
-                    )}
-                    asChild
-                  >
-                    <Link href={slide.learnMoreHref} scroll className="!text-white hover:!text-white">
-                      Learn More
-                      <ArrowRight className="h-4 w-4 stroke-white" />
-                    </Link>
-                  </Button>
-                </div>
-
-                {slide.showCloudPartners && (
-                  <div className="mt-4 border-t border-white/15 pt-3.5 sm:mt-6 sm:pt-5">
-                    <p className="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white/55">
-                      Trusted cloud platforms
-                    </p>
-                    <div className="mt-2.5 flex flex-wrap items-center gap-4 sm:mt-3 sm:gap-5">
-                      {heroCloudPartners.map((partner) => (
-                        <img
-                          key={partner.name}
-                          src={partner.logo}
-                          alt={partner.logoAlt}
-                          className="h-6 w-auto max-w-[5.5rem] object-contain opacity-90 brightness-0 invert sm:h-8"
-                        />
-                      ))}
-                    </div>
+              {slide.showCloudPartners && (
+                <div className="mt-4 border-t border-white/15 pt-3.5 sm:mt-6 sm:pt-5">
+                  <p className="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white/55">
+                    Trusted cloud platforms
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap items-center gap-4 sm:mt-3 sm:gap-5">
+                    {heroCloudPartners.map((partner) => (
+                      <img
+                        key={partner.name}
+                        src={partner.logo}
+                        alt={partner.logoAlt}
+                        className="h-6 w-auto max-w-[5.5rem] object-contain opacity-90 brightness-0 invert sm:h-8"
+                      />
+                    ))}
                   </div>
-                )}
-              </div>
+                </div>
+              )}
             </motion.div>
           </AnimatePresence>
         </div>
