@@ -69,8 +69,8 @@ export function HomeHero() {
         ))}
       </div>
 
-           <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl items-stretch pt-8 pb-14 px-4 pl-14 pr-14 sm:items-center sm:py-0 sm:px-6 sm:pl-20 sm:pr-20 lg:px-8 lg:pl-24 lg:pr-24">
-        <div className="w-full h-full sm:h-auto lg:w-[43%] lg:max-w-[32rem] lg:pr-4">
+                 <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl items-center py-12 px-4 pl-14 pr-14 sm:py-0 sm:px-6 sm:pl-20 sm:pr-20 lg:px-8 lg:pl-24 lg:pr-24">
+        <div className="w-full lg:w-[43%] lg:max-w-[32rem] lg:pr-4">
           <AnimatePresence mode="wait">
             <motion.div
               key={slide.id}
@@ -78,8 +78,9 @@ export function HomeHero() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.45, ease: "easeOut" }}
-              className="flex h-full flex-col justify-between sm:block"
+              className="flex flex-col justify-center"
             >
+
               {/* Top group: Badge + Heading + Description */}
               <div>
                 <span className="inline-flex items-center rounded-full border border-[#FF6B1A]/80 bg-[#FF6B1A]/10 px-3.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[#FF6B1A] sm:px-5 sm:py-1.5 sm:text-xs sm:tracking-[0.2em]">
