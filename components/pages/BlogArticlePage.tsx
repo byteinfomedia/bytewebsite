@@ -249,10 +249,10 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
             >
               {section.heading}
             </h2>
-            {section.body ? (
+             {"body" in section && section.body ? (
               <p className="mt-4 text-base leading-7 text-[#334155]">{section.body}</p>
             ) : null}
-            {section.bullets ? (
+            {"bullets" in section && section.bullets ? (
               <div className="mt-4">
                 <BlogBulletList items={section.bullets} />
               </div>
