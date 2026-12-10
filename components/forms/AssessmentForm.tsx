@@ -30,7 +30,7 @@ export function AssessmentForm({
   idPrefix = "assessment",
   variant = "light",
   title = "Request Free Assessment",
-  description = "Tell us about your environment and business goals. Our consultants will respond with a practical roadmap.",
+  description = "",
   submitLabel = "Request Free Assessment",
   showPreferredContact = false,
   showPriorityBadge = true,
@@ -179,7 +179,7 @@ export function AssessmentForm({
           compact ? cn("grid-cols-1", consultation ? "gap-2" : "gap-1.5") : "gap-4 sm:grid-cols-2",
         )}
       >
-        
+
         <br />
         <label className={labelGridClass} htmlFor={`${idPrefix}-name`}>
           <span className={labelClass}>Full Name</span>
@@ -239,6 +239,8 @@ export function AssessmentForm({
     compact && "h-auto min-h-[84px] resize-none py-2.5 leading-snug",
   )}
 />
+
+
 
         </label>
       </div>
