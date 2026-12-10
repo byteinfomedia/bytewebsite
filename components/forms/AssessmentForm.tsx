@@ -232,13 +232,14 @@ export function AssessmentForm({
           <textarea
   id={`${idPrefix}-message`}
   name="message"
-  rows={compact ? 3 : 4}
+  rows={3}
   placeholder={"Cloud, DevOps, Security, AI or Digital Marketing.\nTell Us, Trust Us."}
   className={cn(
     inputClass,
-    compact && "h-auto min-h-[84px] resize-none py-2.5 leading-snug",
+    "!h-auto !max-h-none !min-h-[88px] resize-none py-2.5 leading-snug",
   )}
 />
+
 
 
 
@@ -272,7 +273,7 @@ export function AssessmentForm({
       
 
 
-    <div className="mt-6 mb-1 flex w-full items-center justify-center gap-2 sm:mt-8 sm:gap-3">
+    <div className="mt-5 mb-1 flex w-full items-center justify-center gap-2 sm:mt-7 sm:gap-3">
   <div className="flex flex-col text-left leading-[0.88]">
     <span className="text-4xl font-black uppercase tracking-tight text-[#0A0F1C]/30 sm:text-5xl lg:text-6xl">
       Reach
@@ -282,7 +283,7 @@ export function AssessmentForm({
     </span>
   </div>
 
-  <span className="text-[5.25rem] font-black uppercase leading-[0.8] tracking-tight text-[#0A0F1C]/80 sm:text-[6.5rem] lg:text-9xl">
+  <span className="text-7xl font-black uppercase leading-none tracking-tight text-[#0A0F1C]/80 sm:text-8xl lg:text-9xl">
     Us
   </span>
 </div>
