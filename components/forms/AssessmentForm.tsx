@@ -179,6 +179,8 @@ export function AssessmentForm({
           compact ? cn("grid-cols-1", consultation ? "gap-2" : "gap-1.5") : "gap-4 sm:grid-cols-2",
         )}
       >
+        
+        <br />
         <label className={labelGridClass} htmlFor={`${idPrefix}-name`}>
           <span className={labelClass}>Full Name</span>
           <input id={`${idPrefix}-name`} name="name" required placeholder="Your full name" className={inputClass} />
@@ -228,22 +230,19 @@ export function AssessmentForm({
         <label className={cn(labelGridClass, !compact && "sm:col-span-2")} htmlFor={`${idPrefix}-message`}>
           <span className={labelClass}>Project Requirements</span>
           <textarea
-            id={`${idPrefix}-message`}
-            name="message"
-            rows={compact ? 2 : 4}
-placeholder={"Cloud, DevOps, Security, AI or Digital Marketing.\nTell Us, Trust Us."}   
-// Tell us about your
-            className={cn(
-              inputClass,
-              compact &&
-                (consultation
-                  ? "h-[58px] min-h-[56px] max-h-[64px] resize-none py-2 leading-snug"
-                  : "h-[60px] min-h-[56px] max-h-[66px] resize-none py-2 leading-snug"),
-            )}
-          />
+  id={`${idPrefix}-message`}
+  name="message"
+  rows={compact ? 3 : 4}
+  placeholder={"Cloud, DevOps, Security, AI or Digital Marketing.\nTell Us, Trust Us."}
+  className={cn(
+    inputClass,
+    compact && "h-auto min-h-[84px] resize-none py-2.5 leading-snug",
+  )}
+/>
+
         </label>
       </div>
-
+      <br />
       <button
         type="submit"
         disabled={state === "submitting"}
@@ -267,26 +266,24 @@ placeholder={"Cloud, DevOps, Security, AI or Digital Marketing.\nTell Us, Trust 
         >
           {message}
         </p>
-      )} <br /> <br /> <br /> <br />   
+      )} <br /> <br />  
       
 
 
-    <div className="relative mb-5 flex w-full justify-center">
-  <div className="relative inline-block text-left leading-[0.95]">
-    <span className="block -ml-45 text-5xl font-black uppercase tracking-tight text-[#0A0F1C]/30 lg:text-6xl">
+    <div className="mt-6 mb-1 flex w-full items-center justify-center gap-2 sm:mt-8 sm:gap-3">
+  <div className="flex flex-col text-left leading-[0.88]">
+    <span className="text-4xl font-black uppercase tracking-tight text-[#0A0F1C]/30 sm:text-5xl lg:text-6xl">
       Reach
     </span>
-    <span className="block -ml-44 text-5xl font-black uppercase tracking-tight text-[#0A0F1C]/80 lg:text-6xl">
+    <span className="text-4xl font-black uppercase tracking-tight text-[#0A0F1C]/80 sm:text-5xl lg:text-6xl">
       Trust
     </span>
-
-    <span
-      className="absolute left-[210%] top-1/2 -translate-y-1/2 text-5xl font-black uppercase tracking-tight text-[#0A0F1C]/80 lg:text-9xl"
-    >
-      Us
-    </span>
   </div>
-</div> 
+
+  <span className="text-[5.25rem] font-black uppercase leading-[0.8] tracking-tight text-[#0A0F1C]/80 sm:text-[6.5rem] lg:text-9xl">
+    Us
+  </span>
+</div>
 
     </form>
     

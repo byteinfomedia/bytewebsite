@@ -1,5 +1,6 @@
 import { aiSearchBlog, aiSearchBlogArticle } from "@/data/ai-search-blog";
 import { cloudServicesBlog, cloudServicesBlogArticle } from "@/data/cloud-services-blog";
+import { websiteAuditsBlog, websiteAuditsBlogArticle } from "@/data/website-audits-blog";
 import {
   multiCloudHybridCloudBlog,
   multiCloudHybridCloudBlogArticle,
@@ -164,9 +165,15 @@ export const featuredBlogArticle = {
   ] satisfies readonly BlogArticleSection[],
 } as const;
 
-export const blogPosts = [featuredBlog, cloudServicesBlog, aiSearchBlog, multiCloudHybridCloudBlog] as const;
-
+export const blogPosts = [
+  websiteAuditsBlog,
+  featuredBlog,
+  cloudServicesBlog,
+  aiSearchBlog,
+  multiCloudHybridCloudBlog,
+] as const;
 export const blogArticles = {
+  [websiteAuditsBlog.slug]: websiteAuditsBlogArticle,
   [featuredBlog.slug]: featuredBlogArticle,
   [cloudServicesBlog.slug]: cloudServicesBlogArticle,
   [aiSearchBlog.slug]: aiSearchBlogArticle,
@@ -187,6 +194,7 @@ export type BlogArticle = (typeof blogArticles)[keyof typeof blogArticles];
 
 export { aiSearchBlog, aiSearchBlogArticle } from "@/data/ai-search-blog";
 export { cloudServicesBlog, cloudServicesBlogArticle } from "@/data/cloud-services-blog";
+export { websiteAuditsBlog, websiteAuditsBlogArticle } from "@/data/website-audits-blog";
 export {
   multiCloudHybridCloudBlog,
   multiCloudHybridCloudBlogArticle,
