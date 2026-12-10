@@ -273,6 +273,7 @@ export function AssessmentForm({
       
 
 
+
     <div className="mt-5 mb-1 flex w-full items-center justify-center gap-2 sm:mt-7 sm:gap-3">
   <div className="flex flex-col text-left leading-[0.88]">
     <span className="text-4xl font-black uppercase tracking-tight text-[#0A0F1C]/30 sm:text-5xl lg:text-6xl">
