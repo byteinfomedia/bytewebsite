@@ -258,13 +258,14 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
               </div>
             ) : null}
             {"table" in section && section.table ? <BlogArticleTable table={section.table} /> : null}
-            {section.subsections?.length ? (
+                        {"subsections" in section && section.subsections?.length ? (
               <div className="mt-6">
                 {section.subsections.map((subsection) => (
-                  <BlogSubsectionBlock key={subsection.heading} subsection={subsection} headingLevel="h3" />
+                <BlogSubsectionBlock key={subsection.heading} subsection={subsection} headingLevel="h3" />
                 ))}
               </div>
             ) : null}
+
           </Reveal>
         ))}
 
