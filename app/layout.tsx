@@ -54,6 +54,18 @@ export const metadata: Metadata = {
     siteName: company.name,
     locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/byteinfomedia-logo.png",
+        alt: "BYTEINFOMEDIA Cloud & Digital Growth Solutions",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BYTEINFOMEDIA | Secure AWS Cloud & DevOps Solutions",
+    description: company.description,
+    images: ["/byteinfomedia-logo.png"],
   },
   robots: { index: true, follow: true },
   icons: {

@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import { company } from "@/data/site";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "Privacy policy for BYTEINFOMEDIA website inquiries and lead forms.",
+  alternates: { canonical: "/privacy-policy/" },
 };
 
 export default function PrivacyPolicyPage() {

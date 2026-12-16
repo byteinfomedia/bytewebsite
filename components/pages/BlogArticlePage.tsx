@@ -1,14 +1,18 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
+import { useState } from "react";
+import type { ReactElement } from "react";
+import { ArrowLeft, ArrowRight, Calendar, Check, Clock } from "lucide-react";
 import { BlogNavLink } from "@/components/blog/BlogNavLink";
 import type { BlogArticleSubsection, BlogArticleTable } from "@/data/blog";
 import type { BlogArticle } from "@/data/blog";
-import { getBlogNavigation, latestBlogSection } from "@/data/blog";
+import { getBlogNavigation, latestBlogSection, blogPosts } from "@/data/blog";
 import { Reveal } from "@/components/motion/Reveal";
 import { buttonVariants } from "@/components/ui/button";
+import { FeaturedBlogCard } from "@/components/sections/FeaturedBlogCard";
 import { company } from "@/data/site";
 import { cn } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/icons/WhatsApp";
 
 /** ~20px mobile / ~24px desktop — consistent bullet list indentation */
 const bulletListPadding = "pl-5 sm:pl-6";
@@ -149,12 +153,55 @@ function XIcon({ className }: { className?: string }) {
   );
 }
 
+function LinkIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.73" />
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.72-1.73" />
+    </svg>
+  );
+}
+
 function BlogShareButtons({ title, href }: { title: string; href: string }) {
   const shareUrl = `${company.website.replace(/\/$/, "")}${href}`;
   const encodedUrl = encodeURIComponent(shareUrl);
   const encodedTitle = encodeURIComponent(title);
 
+  const [copied, setCopied] = useState<boolean>(false);
+
+  const copyToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback for older browsers
+      const textArea = document.createElement("textarea");
+      textArea.value = shareUrl;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textArea);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
   const shareLinks = [
+    {
+      label: "Share on WhatsApp",
+      href: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`,
+      icon: WhatsAppIcon,
+    },
     {
       label: "Share on LinkedIn",
       href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
@@ -170,22 +217,40 @@ function BlogShareButtons({ title, href }: { title: string; href: string }) {
       href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
       icon: FacebookIcon,
     },
-  ] as const;
+    {
+      label: "Copy link",
+      href: "#",
+      icon: LinkIcon,
+      onClick: copyToClipboard,
+    },
+  ] as {
+    label: string;
+    href: string;
+    icon: (props: { className?: string }) => ReactElement;
+    onClick?: () => void;
+  }[];
 
   return (
     <div className="blog-article-share">
-      <p className="text-sm font-bold uppercase tracking-[0.12em] text-[#5F6F86]">Share</p>
       <div className="mt-3 flex flex-wrap gap-2">
-        {shareLinks.map(({ label, href: shareHref, icon: Icon }) => (
+        {shareLinks.map(({ label, href: shareHref, icon: Icon, onClick }) => (
           <a
             key={label}
-            href={shareHref}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={onClick ? "#" : shareHref}
+            onClick={onClick}
+            target={onClick ? undefined : "_blank"}
+            rel={onClick ? undefined : "noopener noreferrer"}
             aria-label={label}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0A0F1C]/10 bg-white text-[#0A0F1C] transition hover:border-[#FF6B2C]/30 hover:text-[#FF6B2C]"
+            className={cn(
+              "inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0A0F1C]/10 bg-white text-[#0A0F1C] transition hover:border-[#FF6B2C]/30 hover:text-[#FF6B2C]",
+              copied && label === "Copy link" && "border-[#FF6B2C] bg-[#FF6B2C] text-white",
+            )}
           >
-            <Icon className="h-4 w-4" />
+            {copied && label === "Copy link" ? (
+              <Check className="h-4 w-4" aria-hidden />
+            ) : (
+              <Icon className="h-4 w-4" />
+            )}
           </a>
         ))}
       </div>
@@ -317,15 +382,18 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
                 {subtitle}
               </h2>
             ) : null}
-            <div className="mt-5 flex flex-wrap items-center gap-4 text-sm font-semibold text-[#5F6F86]">
-              <span className="inline-flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-[#FF6B2C]" aria-hidden />
-                {publishedAt}
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Clock className="h-4 w-4 text-[#FF6B2C]" aria-hidden />
-                {readTime}
-              </span>
+            <div className="mt-5 flex flex-wrap justify-between items-start gap-4 text-sm font-semibold text-[#5F6F86]">
+              <div className="flex flex-col gap-1">
+                <span className="inline-flex items-center gap-2">
+                  <Calendar className="h-4 w-4 text-[#FF6B2C]" aria-hidden />
+                  {publishedAt}
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Clock className="h-4 w-4 text-[#FF6B2C]" aria-hidden />
+                  {readTime}
+                </span>
+              </div>
+              <BlogShareButtons title={title} href={href} />
             </div>
           </Reveal>
         </div>
@@ -401,6 +469,21 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
               ) : null}
             </div>
           ) : null}
+
+          {/* Related Reads */}
+          <div className="mt-16 sm:mt-20 border-t border-[#0A0F1C]/8 pt-8">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0A0F1C]/60 mb-6">
+              Related Reads
+            </p>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+              {blogPosts
+                .filter((post) => post.slug !== article.slug)
+                .slice(0, 3)
+                .map((post) => (
+                  <FeaturedBlogCard key={post.slug} blog={post} compact />
+                ))}
+            </div>
+          </div>
         </div>
       </div>
     </article>

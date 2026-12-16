@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import { company } from "@/data/site";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Terms & Conditions",
   description: "Terms and conditions for BYTEINFOMEDIA services.",
+  alternates: { canonical: "/terms-and-conditions/" },
 };
 
 export default function TermsAndConditionsPage() {

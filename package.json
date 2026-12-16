@@ -3,10 +3,13 @@
   "version": "1.0.0",
   "description": "Premium enterprise frontend for ByteInfomedia",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build && node scripts/flatten-blog-export.mjs",
+    "dev": "next dev -H 0.0.0.0",
+    "build": "next build && node scripts/flatten-blog-export.mjs && node scripts/generate-sitemap.mjs && node scripts/verify-static-export.mjs",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify:static": "node scripts/verify-static-export.mjs"
   },
   "repository": {
     "type": "git",
@@ -36,12 +39,17 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.0",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^25.9.1",
     "@types/react": "^19.2.15",
     "@types/react-dom": "^19.2.3",
+    "jsdom": "^31.3.0",
+    "playwright": "^1.66.0",
     "postcss": "^8.5.15",
     "tailwindcss": "^4.3.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   },
   "private": true,
   "overrides": {
