@@ -7,16 +7,13 @@ import { WhatsAppIcon } from "@/components/icons/WhatsApp";
 import { company, contactConfig } from "@/data/site";
 
 const baseBtn =
-  "inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 hover:-translate-y-0.5 active:translate-y-0";
+  "flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 hover:-translate-y-0.5 active:translate-y-0";
 
 const whatsappHref = `${company.whatsappHref}?text=${encodeURIComponent(contactConfig.whatsappMessage)}`;
 
 export function ContactFloat() {
   return (
-    <div
-      className="fixed z-40 flex flex-col gap-2 right-4 sm:right-6"
-      style={{ bottom: `max(1rem, env(safe-area-inset-bottom))` }}
-    >
+    <div className="fixed z-40 flex flex-col gap-3 right-4 sm:right-6" style={{ bottom: `max(1rem, env(safe-area-inset-bottom))` }}>
       <Link
         href={whatsappHref}
         className={cn(
@@ -25,8 +22,9 @@ export function ContactFloat() {
         )}
         aria-label="Chat with us on WhatsApp"
         rel="noopener noreferrer"
+        target="_blank"
       >
-        <WhatsAppIcon className="h-5 w-5 shrink-0" />
+        <WhatsAppIcon className="h-6 w-6" />
       </Link>
 
       <Link
@@ -37,7 +35,7 @@ export function ContactFloat() {
         )}
         aria-label="Call us"
       >
-        <Phone className="h-5 w-5 shrink-0" aria-hidden />
+        <Phone className="h-6 w-6" aria-hidden />
       </Link>
     </div>
   );
