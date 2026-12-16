@@ -176,7 +176,7 @@ export function SiteHeader() {
             }
           }}
         >
-          <img src={company.logo} alt={company.name} className="h-[50px] w-auto object-contain" />
+          <img src={company.logo} alt={company.name} className="h-[40px] w-auto object-contain sm:h-[50px]" />
         </Link>
 
         <div className="ml-auto flex items-center gap-6 lg:gap-8 xl:gap-10">

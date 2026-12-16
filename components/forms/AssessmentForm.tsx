@@ -147,7 +147,12 @@ export function AssessmentForm({
         className,
       )}
     >
-      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#FF6B2C]/15 blur-3xl" />
+      <div
+        className={cn(
+          "pointer-events-none absolute -top-16 h-48 w-48 rounded-full bg-[#FF6B2C]/15 blur-3xl",
+          compact ? "right-0 sm:-right-16" : "-right-16",
+        )}
+      />
       <div className={cn("relative", compact ? "mb-1.5" : "mb-6")}>
         {showPriorityBadge && (
           <div
