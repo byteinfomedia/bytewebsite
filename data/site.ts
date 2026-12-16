@@ -85,3 +85,10 @@ export const homeImages = {
   cyberSecurity: "/images/home/cyber-security.jpg",
   generativeAi: "/images/home/generative-ai.jpg",
 } as const;
+
+export const contactConfig = {
+  phoneNumber: "+917042727803",
+  whatsappNumber: "917042727803",
+  whatsappMessage:
+    "Hello! I'd like to know more about your cloud, DevOps, and digital marketing services.",
+} as const;
