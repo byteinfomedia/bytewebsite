@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { ArrowRight, Loader2, ShieldCheck } from "lucide-react";
 import { contactMethodOptions, serviceFormOptions } from "@/data/site";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
@@ -26,7 +27,7 @@ export type AssessmentFormProps = {
 };
 
 export function AssessmentForm({
-  className, 
+  className,
   idPrefix = "assessment",
   variant = "light",
   title = "Request Free Assessment",
@@ -42,28 +43,17 @@ export function AssessmentForm({
   const [state, setState] = useState<SubmitState>("idle");
   const [message, setMessage] = useState("");
 
-  const compactInputClass = consultation
-    ? "h-12 min-h-[48px] max-h-[52px] px-3.5 text-sm leading-tight"
-    : "h-11 min-h-[44px] max-h-[44px] px-3.5 text-sm leading-tight";
+  const inputHeight = consultation ? "h-12" : compact ? "h-10" : "h-11";
 
-  const inputClass = dark
-    ? cn(
-        "w-full rounded-2xl border border-white/12 bg-white/[0.06] text-sm font-medium text-white outline-none transition placeholder:text-white/35 hover:border-white/25 focus:border-[#FF6B2C]/60 focus:bg-white/[0.08] focus:shadow-[0_0_0_4px_rgba(255,107,44,0.12)]",
-        compact ? compactInputClass : "px-4 py-3.5",
-      )
-    : cn(
-        "w-full rounded-2xl border border-[#0A0F1C]/12 bg-[#FAFBFD] text-sm font-medium text-[#0A0F1C] outline-none transition placeholder:text-[#0A0F1C]/35 hover:border-[#0A0F1C]/20 focus:border-[#FF6B2C]/60 focus:bg-white focus:shadow-[0_0_0_4px_rgba(255,107,44,0.1)]",
-        compact ? compactInputClass : "px-4 py-3.5",
-      );
+  const inputBase = dark
+    ? "w-full rounded-2xl border border-white/12 bg-white/[0.06] text-sm font-medium text-white outline-none transition placeholder:text-white/35 hover:border-white/25 focus:border-[#FF6B2C]/60 focus:bg-white/[0.08] focus:shadow-[0_0_0_4px_rgba(255,107,44,0.12)]"
+    : "w-full rounded-2xl border border-[#0A0F1C]/12 bg-[#FAFBFD] text-sm font-medium text-[#0A0F1C] outline-none transition placeholder:text-[#0A0F1C]/35 hover:border-[#0A0F1C]/20 focus:border-[#FF6B2C]/60 focus:bg-white focus:shadow-[0_0_0_4px_rgba(255,107,44,0.1)]";
 
   const labelClass = cn(
     "text-[0.6875rem] font-bold uppercase tracking-[0.12em] leading-none",
     dark ? "text-white/80" : "text-[#0A0F1C]",
   );
-  const labelGridClass = cn(
-    "grid",
-    consultation ? "gap-1" : compact ? "gap-0.5" : "gap-2",
-  );
+  const labelGridClass = cn("grid", compact ? "gap-1" : "gap-3");
 
   async function submitLead(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -134,13 +124,41 @@ export function AssessmentForm({
     }
   }
 
+  function FormField({
+    label,
+    required = false,
+    children,
+    id,
+    name,
+    colSpan = false,
+  }: {
+    label: string;
+    required?: boolean;
+    children: React.ReactNode;
+    id: string;
+    name: string;
+    colSpan?: boolean;
+  }) {
+    return (
+      <div className={cn("grid", colSpan && "sm:col-span-2")}>
+        <label className={labelGridClass} htmlFor={id}>
+          <div className="flex items-center gap-1">
+            <span className={labelClass}>{label}</span>
+            {required ? <span className="text-[#FF6B2C]">*</span> : <br/>}
+          </div>
+          {children}
+        </label>
+      </div>
+    );
+  }
+
   return (
     <form
       onSubmit={submitLead}
       className={cn(
         "relative rounded-[2rem]",
         compact ? "overflow-visible" : "overflow-hidden",
-        compact ? "p-0" : "p-6 sm:p-8",
+        compact ? "p-0 sm:p-6" : "p-6 sm:p-8",
         dark
           ? "glass-card border-white/10"
           : "border border-[#0A0F1C]/8 bg-white shadow-[0_24px_80px_rgba(10,15,28,0.1)]",
@@ -153,7 +171,7 @@ export function AssessmentForm({
           compact ? "right-0 sm:-right-16" : "-right-16",
         )}
       />
-      <div className={cn("relative", compact ? "mb-1.5" : "mb-6")}>
+      <div className={cn("relative", compact ? "mb-2" : "mb-6")}>
         {showPriorityBadge && (
           <div
             className={cn(
@@ -178,34 +196,90 @@ export function AssessmentForm({
         </p>
       </div>
 
-      <div
-        className={cn(
-          "relative grid",
-          compact ? cn("grid-cols-1", consultation ? "gap-2" : "gap-1.5") : "gap-4 sm:grid-cols-2",
-        )}
-      >
+      <div className="relative grid gap-4 sm:grid-cols-2">
+        {/* Contact Details */}
+        <div className="sm:col-span-2">
+          <h4
+            className={cn(
+              "text-xs font-bold uppercase tracking-[0.16em] text-[#0A0F1C]/60 mb-3",
+              dark && "text-white/50",
+            )}
+          >
+            Contact Details
+          </h4>
+        </div>
 
-        <br />
-        <label className={labelGridClass} htmlFor={`${idPrefix}-name`}>
-          <span className={labelClass}>Full Name</span>
-          <input id={`${idPrefix}-name`} name="name" required placeholder="Your full name" className={inputClass} />
-        </label>
-        <label className={labelGridClass} htmlFor={`${idPrefix}-email`}>
-          <span className={labelClass}>Work Email</span>
-          <input id={`${idPrefix}-email`} name="email" type="email" required placeholder="name@company.com" className={inputClass} />
-        </label>
-        <label className={labelGridClass} htmlFor={`${idPrefix}-phone`}>
-          <span className={labelClass}>Phone Number</span>
-          <input id={`${idPrefix}-phone`} name="phone" required placeholder="+91 98765 43210" className={inputClass} />
-        </label>
-        <label className={labelGridClass} htmlFor={`${idPrefix}-company`}>
-          <span className={labelClass}>Company Name</span>
-          <input id={`${idPrefix}-company`} name="company" placeholder="Company or organization" className={inputClass} />
-        </label>
+        <FormField
+          label="Full Name"
+          required
+          id={`${idPrefix}-name`}
+          name="name"
+        >
+          <input
+            id={`${idPrefix}-name`}
+            name="name"
+            required
+            placeholder="Your full name"
+            className={cn(inputBase, inputHeight, compact ? "px-3" : "px-4 py-3.5")}
+          />
+        </FormField>
+        <FormField
+          label="Work Email"
+          required
+          id={`${idPrefix}-email`}
+          name="email"
+        >
+          <input
+            id={`${idPrefix}-email`}
+            name="email"
+            type="email"
+            required
+            placeholder="name@company.com"
+            className={cn(inputBase, inputHeight, compact ? "px-3" : "px-4 py-3.5")}
+          />
+        </FormField>
+        <FormField
+          label="Phone Number"
+          required
+          id={`${idPrefix}-phone`}
+          name="phone"
+        >
+          <input
+            id={`${idPrefix}-phone`}
+            name="phone"
+            required
+            placeholder="+91 98765 43210"
+            className={cn(inputBase, inputHeight, compact ? "px-3" : "px-4 py-3.5")}
+          />
+        </FormField>
+        <FormField
+          label="Company Name"
+          id={`${idPrefix}-company`}
+          name="company"
+        >
+          <input
+            id={`${idPrefix}-company`}
+            name="company"
+            placeholder="Company or organization"
+            className={cn(inputBase, inputHeight, compact ? "px-3" : "px-4 py-3.5")}
+          />
+        </FormField>
+
         {showServiceField && (
-          <label className={cn(labelGridClass, "sm:col-span-2")} htmlFor={`${idPrefix}-service`}>
-            <span className={labelClass}>Service Required</span>
-            <select id={`${idPrefix}-service`} name="service" required className={inputClass} defaultValue="">
+          <FormField
+            label="Service Required"
+            required
+            id={`${idPrefix}-service`}
+            name="service"
+            colSpan
+          >
+            <select
+              id={`${idPrefix}-service`}
+              name="service"
+              required
+              defaultValue=""
+              className={cn(inputBase, inputHeight, compact ? "px-3" : "px-4 py-3.5")}
+            >
               <option value="" disabled>
                 Select service
               </option>
@@ -215,12 +289,22 @@ export function AssessmentForm({
                 </option>
               ))}
             </select>
-          </label>
+          </FormField>
         )}
+
         {showPreferredContact && (
-          <label className={cn(labelGridClass, "sm:col-span-2")} htmlFor={`${idPrefix}-contact-method`}>
-            <span className={labelClass}>Preferred Contact Method</span>
-            <select id={`${idPrefix}-contact-method`} name="preferredContactMethod" className={inputClass} defaultValue="">
+          <FormField
+            label="Preferred Contact Method"
+            id={`${idPrefix}-contact-method`}
+            name="preferredContactMethod"
+            colSpan
+          >
+            <select
+              id={`${idPrefix}-contact-method`}
+              name="preferredContactMethod"
+              className={cn(inputBase, inputHeight, compact ? "px-3" : "px-4 py-3.5")}
+              defaultValue=""
+            >
               <option value="" disabled>
                 Choose method
               </option>
@@ -230,38 +314,38 @@ export function AssessmentForm({
                 </option>
               ))}
             </select>
-          </label>
+          </FormField>
         )}
-        <label className={cn(labelGridClass, !compact && "sm:col-span-2")} htmlFor={`${idPrefix}-message`}>
-          <span className={labelClass}>Project Requirements</span>
+
+        <FormField label="Project Requirements" id={`${idPrefix}-message`} name="message" colSpan>
           <textarea
-  id={`${idPrefix}-message`}
-  name="message"
-  rows={3}
-  placeholder={"Cloud, DevOps, Security, AI or Digital Marketing.\nTell Us, Trust Us."}
-  className={cn(
-    inputClass,
-    "!h-auto !max-h-none !min-h-[88px] resize-none py-2.5 leading-snug",
-  )}
-/>
-
-
-
-
-        </label>
+            id={`${idPrefix}-message`}
+            name="message"
+            rows={3}
+            placeholder={"Cloud, DevOps, Security, AI or Digital Marketing.\nTell Us, Trust Us."}
+            className={cn(
+              inputBase,
+              inputHeight,
+              "!h-auto !max-h-none !min-h-[88px] resize-none py-2.5 leading-snug",
+              compact ? "px-3" : "px-4",
+            )}
+          />
+        </FormField>
       </div>
-      <br />
-      <button
+
+      <Button
         type="submit"
         disabled={state === "submitting"}
-        className={cn(
-          "group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#FF6B2C] via-[#ff7a3d] to-[#FF6B2C] px-6 text-sm font-black uppercase tracking-[0.08em] text-white shadow-[0_12px_36px_rgba(255,107,44,0.32)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_44px_rgba(255,107,44,0.4)] disabled:opacity-70",
-          compact ? "mt-1.5 py-2" : "mt-6 py-4",
-        )}
+        size={consultation ? "lg" : compact ? "sm" : "default"}
+        className={cn("w-full", compact ? "mt-2" : "mt-8")}
       >
-        {state === "submitting" ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
+        {state === "submitting" ? (
+          <Loader2 className="h-4 w-4 animate-spin" />
+        ) : (
+          <ArrowRight className="h-4 w-4" />
+        )}
         {submitLabel}
-      </button>
+      </Button>
 
       {message && (
         <p
@@ -274,27 +358,7 @@ export function AssessmentForm({
         >
           {message}
         </p>
-      )} <br /> <br />  
-      
-
-
-
-    <div className="mt-5 mb-1 flex w-full items-center justify-center gap-2 sm:mt-7 sm:gap-3">
-  <div className="flex flex-col text-left leading-[0.88]">
-    <span className="text-4xl font-black uppercase tracking-tight text-[#0A0F1C]/30 sm:text-5xl lg:text-6xl">
-      Reach
-    </span>
-    <span className="text-4xl font-black uppercase tracking-tight text-[#0A0F1C]/80 sm:text-5xl lg:text-6xl">
-      Trust
-    </span>
-  </div>
-
-  <span className="text-7xl font-black uppercase leading-none tracking-tight text-[#0A0F1C]/80 sm:text-8xl lg:text-9xl">
-    Us
-  </span>
-</div>
-
+      )}
     </form>
-    
   );
 }
