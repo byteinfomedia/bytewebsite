@@ -5,7 +5,7 @@ export const websiteAuditsBlog = {
   subtitle: "One Security Lapse Can Erase Five Years of Brand Marketing",
   excerpt:
     "When a website stops generating leads or sales, most businesses reach for the exact same medicine: they pour more money into ads, hire an SEO agency, or start planning an expensive six-month redesign. Usually, none of those fix the real problem.",
-  image: "/images/blog/website-audits.jpg",
+  image: "/images/blog/website-audits.png",
   imageAlt:
     "Website performance and conversion audit checklist showing mobile speed tests, lead form verification, and customer trust signals",
   publishedAt: "December 9, 2026",
