@@ -10,20 +10,16 @@ function resolveBlogHref(href: string): string {
     return href;
   }
 
-  if (href.endsWith(".html")) {
-    return href;
-  }
-
   if (href === "/blogs/") {
-    return href.endsWith("/") ? `${href}index.html` : `${href}/index.html`;
+    return href.endsWith("/") ? href : `${href}/`;
   }
 
   if (href.startsWith("/blogs/") && href.length > "/blogs/".length) {
-    const normalized = href.replace(/\/$/, "").replace(/\/index\.html$/, "");
-    return `${normalized}.html`;
+    const normalized = href.replace(/\/$/, "").replace(/\/index\.html$/, "").replace(/\.html$/, "");
+    return `${normalized}/`;
   }
 
-  return href;
+  return href.endsWith("/") ? href : `${href}/`;
 }
 
 /** Full-page anchor links for reliable static export navigation on S3/CloudFront. */

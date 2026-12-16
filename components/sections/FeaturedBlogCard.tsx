@@ -50,7 +50,7 @@ export function FeaturedBlogCard({ blog = featuredBlog, index = 0, compact = fal
           </div>
         </BlogNavLink>
 
-        <div className="space-y-3 p-4 sm:p-5">
+        <div className="space-y-2 p-3 sm:p-4">
           <span className="inline-flex rounded-full border border-[#FF6B2C]/25 bg-[#FFF7F3] px-3 py-0.5 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-[#FF6B2C]">
             {category}
           </span>
