@@ -4,11 +4,12 @@
   "description": "Premium enterprise frontend for ByteInfomedia",
   "scripts": {
     "dev": "next dev -H 0.0.0.0",
-    "build": "next build && node scripts/flatten-blog-export.mjs && node scripts/generate-sitemap.mjs",
+    "build": "next build && node scripts/flatten-blog-export.mjs && node scripts/generate-sitemap.mjs && node scripts/verify-static-export.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "verify:static": "node scripts/verify-static-export.mjs"
   },
   "repository": {
     "type": "git",

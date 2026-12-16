@@ -211,5 +211,26 @@ Add only skills that match installation requirements; avoid duplicates. Document
 Before completing any task:
 1. `npm run typecheck` must pass (`tsc --noEmit`).
 2. `npm run build` must succeed for static export.
-3. New functionality must have tests (per TDD) once a test framework is added.
-4. Verify accessibility (keyboard, ARIA, semantic HTML) and light-theme consistency.
+3. `npm run verify:static` must pass (no static-export-incompatible patterns).
+4. New functionality must have tests (per TDD) once a test framework is added.
+5. Verify accessibility (keyboard, ARIA, semantic HTML) and light-theme consistency.
+
+Do not consider a task complete until typecheck, tests (where applicable), the build, and the static-export guard all pass.
+
+## Static Export Guard (do not change unless requested)
+
+The site is frontend-only and statically exported (`output: "export"`) to `out/` for deployment to S3 + CloudFront.
+Nothing may render on the server at request time. The following are **forbidden**:
+
+- **API routes / route handlers**: no `app/api/`, no `route.ts` / `route.js`
+- **Server-only Next.js APIs**: no `cookies()`, `headers()`, `draftMode()`, `next/headers`, `next/cookies`
+- **Dynamic fetching in Server Components**: no `fetch()` outside `"use client"` components
+- **ISR / revalidation**: no `revalidateTag`, `revalidatePath`, `unstable_cache`, `generateStaticParams` (without justification)
+- **Server Actions**: no `"use server"`
+- **Backend / auth / database / ORM**: no NextAuth, Clerk, Supabase, Firebase, Prisma, Mongoose, Drizzle, Sequelize, or any database/ORM/auth library
+- **`process.env`**: not available at static build time in client code
+
+The scan script `scripts/verify-static-export.mjs` enforces these rules and runs as part of `npm run build`.
+
+Every `app/<route>/page.tsx` must be a static Server Component (default) or explicitly `"use client"` only for interactivity. Blog pages set `export const dynamic = "force-static"`; keep it. `out/` and `.next/` remain in `.gitignore`; `public/sitemap.xml` is generated at build time.
+
