@@ -57,7 +57,9 @@ ${urlXml}
 </urlset>
 `;
 
+mkdirSync("public", { recursive: true });
 mkdirSync("out", { recursive: true });
+writeFileSync(join("public", "sitemap.xml"), sitemap);
 writeFileSync(join("out", "sitemap.xml"), sitemap);
 
-console.log(`Generated sitemap.xml with ${allRoutes.length} URLs`);
+console.log(`Generated sitemap.xml with ${allRoutes.length} URLs (public/ + out/)`);
