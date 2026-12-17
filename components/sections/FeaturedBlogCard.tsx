@@ -39,7 +39,7 @@ export function FeaturedBlogCard({ blog = featuredBlog, index = 0, compact = fal
         className="group overflow-hidden rounded-[1.25rem] border border-[#0A0F1C]/8 bg-white shadow-[0_12px_40px_rgba(10,15,28,0.08)] transition duration-300 hover:shadow-[0_20px_56px_rgba(10,15,28,0.12)]"
       >
         <BlogNavLink href={href} className="block">
-          <div className="relative h-[200px] w-full overflow-hidden sm:h-[240px]">
+          <div className="relative h-[200px] w-full overflow-hidden sm:h-[220px]">
             <img
               src={image}
               alt={imageAlt}
