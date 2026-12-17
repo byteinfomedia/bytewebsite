@@ -68,7 +68,7 @@ function BlogArticleTable({ table }: { table: BlogArticleTable }) {
           {table.rows.map((row) => (
             <tr key={row.join("|")}>
               {row.map((cell, cellIndex) => (
-                <td key={cell} data-label={table.headers[cellIndex]}>
+                <td key={`${cellIndex}-${cell}`} data-label={table.headers[cellIndex]}>
                   {cell}
                 </td>
               ))}
