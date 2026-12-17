@@ -24,7 +24,7 @@ export function ContactFloat() {
         rel="noopener noreferrer"
         target="_blank"
       >
-        <WhatsAppIcon className="h-6 w-6" />
+        <WhatsAppIcon className="h-6 w-6" color="#ffffff" />
       </Link>
 
       <Link
