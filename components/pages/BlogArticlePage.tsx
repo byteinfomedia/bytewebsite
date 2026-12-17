@@ -471,7 +471,7 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
           ) : null}
 
           {/* Related Reads */}
-          <div className="mt-16 sm:mt-20 border-t border-[#0A0F1C]/8 pt-8">
+          {/* <div className="mt-16 sm:mt-20 border-t border-[#0A0F1C]/8 pt-8">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0A0F1C]/60 mb-6">
               Related Reads
             </p>
@@ -483,7 +483,7 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
                   <FeaturedBlogCard key={post.slug} blog={post} compact />
                 ))}
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     </article>
