@@ -305,6 +305,16 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
   const headingRefs = useRef<Record<string, HTMLHeadingElement | null>>({});
   const [activeHeadingId, setActiveHeadingId] = useState<string | null>(null);
 
+  // Capture the initial URL hash before any effect can call replaceState and overwrite it.
+  const initialHashRef = useRef<string | null>(null);
+  if (!initialHashRef.current && typeof window !== "undefined") {
+    initialHashRef.current = window.location.hash || null;
+  }
+
+  // Gated to true once the initial hash scroll has completed, so URL sync doesn't
+  // clobber the original #<topic> before we've scrolled to it.
+  const isInitialScrollRef = useRef(false);
+
   const registerHeading = useCallback(
     (id: string) => (el: HTMLHeadingElement | null) => {
       headingRefs.current[id] = el;
@@ -335,21 +345,55 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
   }, []);
 
   // Keep the URL in sync with the section currently in view so a refresh or share
-  // opens the blog at the right heading.
+  // opens the blog at the right heading. Gated until the initial hash scroll completes
+  // so we don't clobber the original #<topic> from the shared URL.
   useEffect(() => {
+    if (!isInitialScrollRef.current) return;
     if (activeHeadingId) {
       window.history.replaceState(null, "", `#${activeHeadingId}`);
     }
-  }, [activeHeadingId]);
+  }, [activeHeadingId, isInitialScrollRef.current]);
 
   // Scroll to a heading linked from an external/shared URL on first load.
+  // Runs after mount with requestAnimationFrame so the DOM is settled.
   useEffect(() => {
-    const hash = window.location.hash;
-    if (hash) {
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+
+    const scrollToHash = (hash: string) => {
+      if (!hash) return;
       const id = hash.slice(1);
       const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
+      if (el) {
+        const headerOffset = 100;
+        const elementPosition = el.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        window.scrollTo({ top: offsetPosition, behavior: "auto" });
+      }
+    };
+
+    const initialHash = initialHashRef.current;
+    let raf: number | undefined;
+    if (initialHash) {
+      raf = requestAnimationFrame(() => {
+        scrollToHash(initialHash);
+        isInitialScrollRef.current = true;
+      });
+    } else {
+      isInitialScrollRef.current = true;
     }
+
+    // Handle client-side hash changes (navigating between sections)
+    const onHashChange = () => {
+      requestAnimationFrame(() => scrollToHash(window.location.hash));
+    };
+    window.addEventListener("hashchange", onHashChange);
+
+    return () => {
+      if (raf !== undefined) cancelAnimationFrame(raf);
+      window.removeEventListener("hashchange", onHashChange);
+    };
   }, []);
 
   const handleTocClick = useCallback(

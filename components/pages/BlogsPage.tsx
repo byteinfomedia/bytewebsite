@@ -8,6 +8,11 @@ import { SectionHeading } from "@/components/sections/SectionHeading";
 import { Button } from "@/components/ui/button";
 
 export function BlogsPage() {
+  // Show latest blogs on top based on published date.
+  const sortedPosts = [...blogPosts].sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
+  );
+
   return (
     <div className="bg-[#F7F8FA]">
       <section className="py-8 sm:py-10 lg:py-12">
@@ -29,7 +34,7 @@ export function BlogsPage() {
           />
 
           <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {blogPosts.map((blog, index) => (
+            {sortedPosts.map((blog, index) => (
               <FeaturedBlogCard key={blog.slug} blog={blog} index={index} compact />
             ))}
           </div>
