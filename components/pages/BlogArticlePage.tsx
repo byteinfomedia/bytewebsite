@@ -298,7 +298,7 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
   const { category, title, image, imageAlt, publishedAt, readTime, intro, sections, slug, href } =
     article;
   const subtitle = "subtitle" in article ? article.subtitle : undefined;
-  const showTableOfContents = "showTableOfContents" in article && article.showTableOfContents;
+  const showTableOfContents = true;
   const faqs = "faqs" in article ? article.faqs : undefined;
   const navigation = getBlogNavigation(slug);
 
@@ -332,6 +332,24 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
     });
 
     return () => observer.disconnect();
+  }, []);
+
+  // Keep the URL in sync with the section currently in view so a refresh or share
+  // opens the blog at the right heading.
+  useEffect(() => {
+    if (activeHeadingId) {
+      window.history.replaceState(null, "", `#${activeHeadingId}`);
+    }
+  }, [activeHeadingId]);
+
+  // Scroll to a heading linked from an external/shared URL on first load.
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      const id = hash.slice(1);
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
+    }
   }, []);
 
   const handleTocClick = useCallback(
@@ -532,7 +550,7 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-1 lg:grid-cols-2 lg:gap-8">
               {blogPosts
                 .filter((post) => post.slug !== article.slug)
-                .slice(0, 6)
+                .slice(0, 4)
                 .map((post) => (
                   <FeaturedBlogCard key={post.slug} blog={post} compact />
                 ))}
