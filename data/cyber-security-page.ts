@@ -90,6 +90,21 @@ export const cyberSecurityPageData = {
         answer:
           "We support VAPT-oriented assessments and remediation aligned to regulatory requirements.",
       },
+      {
+        question: "Do you provide 24×7 SOC monitoring?",
+        answer:
+          "Yes — 24×7 SOC coverage with playbooks, escalation paths, and integrated cloud-native security tooling.",
+      },
+      {
+        question: "Which compliance frameworks do you support?",
+        answer:
+          "ISO 27001, SOC 2, PCI, and other industry frameworks with control mapping and audit readiness.",
+      },
+      {
+        question: "What cybersecurity services do you provide?",
+        answer:
+          "We provide threat detection, vulnerability assessment, security operations, compliance management, cloud security hardening, and penetration testing.",
+      },
     ] satisfies FaqItem[],
   },
 };

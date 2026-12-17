@@ -103,6 +103,11 @@ export const techSolutionsPage = {
         answer:
           "Yes — proactive monitoring, incident response, and managed services keep systems running around the clock.",
       },
+      {
+        question: "What technology services do you provide?",
+        answer:
+          "We provide cloud modernization, managed operations, cybersecurity, generative AI, and enterprise infrastructure solutions.",
+      },
     ] satisfies FaqItem[],
   },
 } as const;

@@ -165,6 +165,11 @@ export const websiteDevelopmentPage = {
         answer:
           "Yes. We provide website maintenance, security updates, performance monitoring, content updates, and dedicated support packages to keep your site secure, fast, and up to date after launch.",
       },
+      {
+        question: "What website development services do you provide?",
+        answer:
+          "We provide custom website design and development, responsive front-end development, e-commerce websites, CMS solutions, web applications, and post-launch maintenance.",
+      },
     ] satisfies FaqItem[],
   },
   cta: {

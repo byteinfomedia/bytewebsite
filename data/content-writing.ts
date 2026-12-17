@@ -164,6 +164,11 @@ export const contentWritingPage = {
         answer:
           "Every piece is written from scratch, reviewed for quality, and checked with plagiarism detection tools before delivery to ensure unique, original content.",
       },
+      {
+        question: "What content writing services do you provide?",
+        answer:
+          "We provide website content, blog and article writing, SEO content, marketing and ad copy, email content, and social media content tailored to your business goals.",
+      },
     ] satisfies FaqItem[],
   },
   cta: {

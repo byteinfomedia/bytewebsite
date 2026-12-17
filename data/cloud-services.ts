@@ -128,6 +128,11 @@ export const cloudServicesPage = {
         answer:
           "Yes — FinOps practices help optimize cloud spending and maximize business value.",
       },
+      {
+        question: "What cloud services do you provide?",
+        answer:
+          "We provide AWS consulting, private and public cloud, migration, application modernization, cloud security, Kubernetes, containerization, disaster recovery, and DevOps automation.",
+      },
     ] satisfies FaqItem[],
   },
 };

@@ -103,6 +103,11 @@ export const managedServicesPage = {
         answer:
           "Structured escalation, root-cause analysis, and rapid restoration of services.",
       },
+      {
+        question: "What managed services do you provide?",
+        answer:
+          "We provide 24×7 monitoring, patch management, infrastructure management, backup management, cloud operations, and incident response.",
+      },
     ] satisfies FaqItem[],
   },
 };

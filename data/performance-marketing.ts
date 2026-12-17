@@ -125,6 +125,16 @@ export const performanceMarketingPage = {
         answer:
           "Budgets vary by industry and goals. During your initial audit, we recommend a starting budget based on your market, competition, and target CPA.",
       },
+      {
+        question: "What performance marketing services do you provide?",
+        answer:
+          "We provide Google Ads, Meta Ads, paid search, social advertising, conversion optimization, landing page strategy, and performance reporting to drive qualified leads and revenue.",
+      },
+      {
+        question: "Which platforms do you advertise on?",
+        answer:
+          "We run campaigns across Google Search, Google Display, Meta (Facebook/Instagram), LinkedIn, and other performance channels based on your audience and goals.",
+      },
     ],
   },
 

@@ -166,6 +166,11 @@ export const searchEngineOptimizationPage = {
         answer:
           "Yes. We optimize Google Business Profiles, local citations, geo-targeted landing pages, and map pack visibility to help businesses attract nearby customers.",
       },
+      {
+        question: "What SEO services do you provide?",
+        answer:
+          "We provide technical SEO, on-page optimization, keyword strategy, content optimization, link building, local SEO, and monthly performance reporting.",
+      },
     ] satisfies FaqItem[],
   },
   cta: {

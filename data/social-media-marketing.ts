@@ -165,6 +165,11 @@ export const socialMediaMarketingPage = {
         answer:
           "We track reach, engagement, clicks, leads, conversions, and ROI using platform analytics and reporting dashboards tailored to your KPIs.",
       },
+      {
+        question: "What social media services do you provide?",
+        answer:
+          "We provide social media strategy, content and graphic creation, paid social campaigns, community management, and performance reporting across Meta, LinkedIn, Instagram, and other platforms.",
+      },
     ] satisfies FaqItem[],
   },
   cta: {

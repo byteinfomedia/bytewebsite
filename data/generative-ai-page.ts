@@ -145,6 +145,11 @@ export const generativeAiPageData = {
         answer:
           "RAG (Retrieval-Augmented Generation) powers search across documents, wikis, and institutional knowledge bases.",
       },
+      {
+        question: "What generative AI services do you provide?",
+        answer:
+          "We provide AI consulting, custom AI solutions, LLM integration, chatbot development, RAG knowledge bases, and AI workflow automation.",
+      },
     ] satisfies FaqItem[],
   },
 };
