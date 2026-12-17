@@ -3870,6 +3870,11 @@ a {
   color: #ff6b2c;
 }
 
+.blog-article-toc__link--active {
+  color: #ff6b2c;
+  font-weight: 600;
+}
+
 .blog-article-page {
   max-width: 100%;
   overflow-x: clip;

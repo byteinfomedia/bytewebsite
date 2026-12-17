@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import type { ReactElement } from "react";
 import { ArrowLeft, ArrowRight, Calendar, Check, Clock } from "lucide-react";
 import { BlogNavLink } from "@/components/blog/BlogNavLink";
@@ -260,8 +260,12 @@ function BlogShareButtons({ title, href }: { title: string; href: string }) {
 
 function BlogTableOfContents({
   headings,
+  activeId,
+  onItemClick,
 }: {
   headings: readonly { id: string; label: string }[];
+  activeId: string | null;
+  onItemClick: (id: string) => (e: React.MouseEvent) => void;
 }) {
   return (
     <nav className="blog-article-toc" aria-label="Table of contents">
@@ -269,7 +273,14 @@ function BlogTableOfContents({
       <ul className="mt-3 space-y-2">
         {headings.map((item) => (
           <li key={item.id}>
-            <a href={`#${item.id}`} className="blog-article-toc__link">
+            <a
+              href={`#${item.id}`}
+              onClick={onItemClick(item.id)}
+              className={cn(
+                "blog-article-toc__link",
+                activeId === item.id && "blog-article-toc__link--active",
+              )}
+            >
               {item.label}
             </a>
           </li>
@@ -291,6 +302,48 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
   const faqs = "faqs" in article ? article.faqs : undefined;
   const navigation = getBlogNavigation(slug);
 
+  const headingRefs = useRef<Record<string, HTMLHeadingElement | null>>({});
+  const [activeHeadingId, setActiveHeadingId] = useState<string | null>(null);
+
+  const registerHeading = useCallback(
+    (id: string) => (el: HTMLHeadingElement | null) => {
+      headingRefs.current[id] = el;
+    },
+    [],
+  );
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const intersecting = entries.filter((entry) => entry.isIntersecting);
+        if (intersecting.length === 0) return;
+        const topmost = intersecting.reduce((a, b) =>
+          a.boundingClientRect.top < b.boundingClientRect.top ? a : b
+        );
+        setActiveHeadingId(topmost.target.id);
+      },
+      { rootMargin: "-140px 0% -60% 0%", threshold: 0 },
+    );
+
+    const ids = Object.keys(headingRefs.current);
+    ids.forEach((id) => {
+      const el = headingRefs.current[id];
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const handleTocClick = useCallback(
+    (id: string) => (e: React.MouseEvent) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    },
+    [],
+  );
+
   const tocHeadings = [
     ...sections.map((section) => ({
       id: slugifyHeading(section.heading),
@@ -310,6 +363,7 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
           <Reveal key={section.heading} delay={index * 0.05}>
             <h2
               id={slugifyHeading(section.heading)}
+              ref={registerHeading(slugifyHeading(section.heading))}
               className="scroll-mt-28 font-[family-name:var(--font-inter)] text-2xl font-extrabold tracking-tight text-[#0A0F1C]"
             >
               {section.heading}
@@ -338,6 +392,7 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
           <Reveal>
             <h2
               id="frequently-asked-questions"
+              ref={registerHeading("frequently-asked-questions")}
               className="scroll-mt-28 font-[family-name:var(--font-inter)] text-2xl font-extrabold tracking-tight text-[#0A0F1C]"
             >
               Frequently Asked Questions
@@ -411,17 +466,16 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
         <div className={cn("blog-article-content min-w-0 py-4 sm:py-6", showTableOfContents && "lg:py-8")}>
           {showTableOfContents ? (
             <div className="mb-8 rounded-2xl border border-[#0A0F1C]/8 bg-[#F7F8FA] p-5 lg:hidden">
-              <BlogTableOfContents headings={tocHeadings} />
+              <BlogTableOfContents headings={tocHeadings} activeId={activeHeadingId} onItemClick={handleTocClick} />
             </div>
           ) : null}
 
           {showTableOfContents ? (
             <div className="blog-article-layout lg:grid lg:grid-cols-[minmax(0,1fr)_240px] lg:items-start lg:gap-10 xl:gap-12">
               <div className="min-w-0">{articleBody}</div>
-              <aside className="hidden lg:block">
+              <aside className="hidden lg:block lg:self-stretch">
                 <div className="blog-article-toc-sticky">
-                  <BlogTableOfContents headings={tocHeadings} />
-                  <BlogShareButtons title={title} href={href} />
+                  <BlogTableOfContents headings={tocHeadings} activeId={activeHeadingId} onItemClick={handleTocClick} />
                 </div>
               </aside>
             </div>

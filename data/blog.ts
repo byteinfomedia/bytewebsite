@@ -5,6 +5,10 @@ import {
   multiCloudHybridCloudBlog,
   multiCloudHybridCloudBlogArticle,
 } from "@/data/multi-cloud-hybrid-cloud-blog";
+import {
+  managedServicesBlog,
+  managedServicesBlogArticle,
+} from "@/data/managed-services-blog";
 
 export const latestBlogSection = {
   eyebrow: "LATEST INSIGHTS",
@@ -171,6 +175,7 @@ export const blogPosts = [
   cloudServicesBlog,
   aiSearchBlog,
   multiCloudHybridCloudBlog,
+  managedServicesBlog,
 ] as const;
 export const blogArticles = {
   [websiteAuditsBlog.slug]: websiteAuditsBlogArticle,
@@ -178,6 +183,7 @@ export const blogArticles = {
   [cloudServicesBlog.slug]: cloudServicesBlogArticle,
   [aiSearchBlog.slug]: aiSearchBlogArticle,
   [multiCloudHybridCloudBlog.slug]: multiCloudHybridCloudBlogArticle,
+  [managedServicesBlog.slug]: managedServicesBlogArticle,
 } as const;
 
 export function getBlogNavigation(slug: string) {
@@ -199,3 +205,7 @@ export {
   multiCloudHybridCloudBlog,
   multiCloudHybridCloudBlogArticle,
 } from "@/data/multi-cloud-hybrid-cloud-blog";
+export {
+  managedServicesBlog,
+  managedServicesBlogArticle,
+} from "@/data/managed-services-blog";
