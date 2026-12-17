@@ -1,4 +1,5 @@
 import type { ServiceImageCardData } from "@/components/sections/ServiceImageCard";
+import type { FaqItem } from "@/data/service-page-types";
 
 export type ManagedFeature = {
   title: string;
@@ -78,5 +79,30 @@ export const managedServicesPage = {
       "Let our managed services team handle monitoring, maintenance, and support while you focus on growing your business.",
     primaryLabel: "Get Free Consultation",
     secondaryLabel: "Talk to an Expert",
+  },
+  faqs: {
+    title: "Frequently Asked Questions",
+    items: [
+      {
+        question: "What is included in managed services?",
+        answer:
+          "24×7 monitoring, patch management, infrastructure management, backup management, cloud operations, and incident response.",
+      },
+      {
+        question: "Do you provide 24×7 support?",
+        answer:
+          "Yes — follow-the-sun coverage with defined response SLAs and severity-based workflows.",
+      },
+      {
+        question: "Which platforms do you manage?",
+        answer:
+          "AWS, Microsoft Azure, and hybrid environments with aligned runbooks and SLAs.",
+      },
+      {
+        question: "How is incident response handled?",
+        answer:
+          "Structured escalation, root-cause analysis, and rapid restoration of services.",
+      },
+    ] satisfies FaqItem[],
   },
 };

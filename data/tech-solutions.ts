@@ -1,4 +1,5 @@
 import { homeImages } from "@/data/site";
+import type { FaqItem } from "@/data/service-page-types";
 
 const img = "/images/home";
 
@@ -78,5 +79,30 @@ export const techSolutionsPage = {
     description: "Speak with our consultants about cloud, security, and managed operations tailored to your business.",
     primaryLabel: "Book Consultation",
     secondaryLabel: "Contact Us",
+  },
+  faqs: {
+    title: "Frequently Asked Questions",
+    items: [
+      {
+        question: "What technology services do you offer?",
+        answer:
+          "Cloud consulting and migration, managed operations, cybersecurity, generative AI, and enterprise infrastructure modernization.",
+      },
+      {
+        question: "Do you support AWS environments?",
+        answer:
+          "Yes — we design, deploy, and manage solutions across AWS and modern cloud ecosystems.",
+      },
+      {
+        question: "Can you modernize legacy applications?",
+        answer:
+          "We transform legacy applications into modern, cloud-native platforms with minimal disruption.",
+      },
+      {
+        question: "Is 24×7 support included?",
+        answer:
+          "Yes — proactive monitoring, incident response, and managed services keep systems running around the clock.",
+      },
+    ] satisfies FaqItem[],
   },
 } as const;

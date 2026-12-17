@@ -19,6 +19,8 @@ import { Button } from "@/components/ui/button";
 import { darkHeroSecondaryButtonClass } from "@/lib/utils";
 import { ServiceImageCard } from "@/components/sections/ServiceImageCard";
 import { SectionHeading } from "@/components/sections/SectionHeading";
+import { BrandingFaqHeading } from "@/components/sections/BrandingSectionHeading";
+import { FAQAccordion } from "@/components/ui/accordion";
 
 const whyIcons: Record<string, LucideIcon> = {
   "Proactive Monitoring": Activity,
@@ -32,7 +34,7 @@ const whyIcons: Record<string, LucideIcon> = {
 };
 
 export function ManagedServicesPage() {
-  const { hero, coreServices, whyManaged, badge, cta } = managedServicesPage;
+  const { hero, coreServices, whyManaged, badge, cta, faqs } = managedServicesPage;
 
   return (
     <>
@@ -105,6 +107,16 @@ export function ManagedServicesPage() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section-enterprise branding-surface-white">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <BrandingFaqHeading>{faqs.title}</BrandingFaqHeading>
+          <Reveal delay={0.06}>
+            <FAQAccordion items={faqs.items} dark={false} variant="premium" />
+          </Reveal>
         </div>
       </section>
 

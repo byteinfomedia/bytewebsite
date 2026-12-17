@@ -1,3 +1,5 @@
+import type { FaqItem } from "@/data/service-page-types";
+
 export type CyberSecurityCard = {
   title: string;
   description: string;
@@ -74,5 +76,20 @@ export const cyberSecurityPageData = {
       "Protect your business with proactive security solutions, compliance, and threat management.",
     primaryLabel: "Get Free Consultation",
     secondaryLabel: "Talk to an Expert",
+  },
+  faqs: {
+    title: "Frequently Asked Questions",
+    items: [
+      {
+        question: "Do you perform penetration testing?",
+        answer:
+          "Yes — controlled offensive testing of applications, APIs, and infrastructure with executive reporting.",
+      },
+      {
+        question: "Can you help with VAPT compliance?",
+        answer:
+          "We support VAPT-oriented assessments and remediation aligned to regulatory requirements.",
+      },
+    ] satisfies FaqItem[],
   },
 };

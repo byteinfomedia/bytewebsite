@@ -1,3 +1,5 @@
+import type { FaqItem } from "@/data/service-page-types";
+
 export type CloudServiceCard = {
   title: string;
   description: string;
@@ -102,5 +104,30 @@ export const cloudServicesPage = {
       "Let's build secure, scalable, and future-ready technology solutions for your business.",
     primaryLabel: "Get Free Consultation",
     secondaryLabel: "Talk to an Expert",
+  },
+  faqs: {
+    title: "Frequently Asked Questions",
+    items: [
+      {
+        question: "Do you support multi-cloud and hybrid cloud?",
+        answer:
+          "Yes — we design and manage multi-cloud and hybrid architectures across AWS, Azure, and on-premises environments.",
+      },
+      {
+        question: "How long does cloud migration take?",
+        answer:
+          "Timeline depends on workload size and complexity; we run structured migration programs with validation and minimal business disruption.",
+      },
+      {
+        question: "Is cloud security included?",
+        answer:
+          "Yes — hardened architectures, compliance alignment, and continuous threat visibility are built into our cloud engagements.",
+      },
+      {
+        question: "Can you optimize cloud spend?",
+        answer:
+          "Yes — FinOps practices help optimize cloud spending and maximize business value.",
+      },
+    ] satisfies FaqItem[],
   },
 };

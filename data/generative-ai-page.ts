@@ -1,3 +1,5 @@
+import type { FaqItem } from "@/data/service-page-types";
+
 export type GenerativeAiCard = {
   title: string;
   description: string;
@@ -119,5 +121,30 @@ export const generativeAiPageData = {
       "Unlock the power of Generative AI with intelligent automation, custom AI solutions, and business innovation.",
     primaryLabel: "Get Free Consultation",
     secondaryLabel: "Talk to an Expert",
+  },
+  faqs: {
+    title: "Frequently Asked Questions",
+    items: [
+      {
+        question: "How do you handle data privacy with LLMs?",
+        answer:
+          "We implement data isolation, PII redaction, private endpoints, and policy guardrails for enterprise compliance.",
+      },
+      {
+        question: "Which LLM platforms do you support?",
+        answer:
+          "AWS Bedrock, OpenAI, Microsoft Azure OpenAI, and open-source models depending on your requirements.",
+      },
+      {
+        question: "Do you build custom AI chatbots?",
+        answer:
+          "Yes — secure conversational AI for customer and employee support at scale.",
+      },
+      {
+        question: "What is RAG and how is it used?",
+        answer:
+          "RAG (Retrieval-Augmented Generation) powers search across documents, wikis, and institutional knowledge bases.",
+      },
+    ] satisfies FaqItem[],
   },
 };

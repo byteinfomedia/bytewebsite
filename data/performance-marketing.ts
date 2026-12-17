@@ -111,11 +111,6 @@ export const performanceMarketingPage = {
     title: "Frequently Asked Questions",
     items: [
       {
-        question: "What platforms do you run performance campaigns on?",
-        answer:
-          "We run campaigns on Google Ads, Meta (Facebook & Instagram), LinkedIn and programmatic display networks, chosen based on where your audience converts best.",
-      },
-      {
         question: "How is performance marketing different from traditional advertising?",
         answer:
           "Traditional advertising is paid for regardless of results. Performance marketing ties spend directly to measurable actions like clicks, leads, or sales, so budget goes toward what's proven to work.",
@@ -123,7 +118,7 @@ export const performanceMarketingPage = {
       {
         question: "How do you measure success?",
         answer:
-          "We track KPIs like CPA, ROAS, CTR, and conversion rate, and share transparent, real-time reporting so you always know exactly how your budget is performing.",
+          "We track KPIs, conversion rate, and share transparent, real-time reporting so you always know exactly how your budget is performing.",
       },
       {
         question: "What budget do I need to get started?",

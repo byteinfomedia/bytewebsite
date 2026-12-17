@@ -3,17 +3,18 @@
 import Link from "next/link";
 import { Activity, Cloud, Shield, Sparkles, Wrench, type LucideIcon } from "lucide-react";
 import { techSolutionsPage } from "@/data/tech-solutions";
-import { BrandingSectionHeading } from "@/components/sections/BrandingSectionHeading";
+import { BrandingSectionHeading, BrandingFaqHeading } from "@/components/sections/BrandingSectionHeading";
 import { Reveal, RevealItem, RevealStagger } from "@/components/motion/Reveal";
 import { ServiceImageCard } from "@/components/sections/ServiceImageCard";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { Button } from "@/components/ui/button";
+import { FAQAccordion } from "@/components/ui/accordion";
 import { darkHeroSecondaryButtonClass } from "@/lib/utils";
 
 const benefitIcons: LucideIcon[] = [Cloud, Activity, Shield, Wrench];
 
 export function TechSolutionsPage() {
-  const { hero, overview, benefits, services, cta } = techSolutionsPage;
+  const { hero, overview, benefits, services, cta, faqs } = techSolutionsPage;
 
   return (
     <>
@@ -100,6 +101,16 @@ export function TechSolutionsPage() {
               <ServiceImageCard key={item.title} {...item} index={index} learnMoreHref={item.href} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section-enterprise branding-surface-white">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <BrandingFaqHeading>{faqs.title}</BrandingFaqHeading>
+          <Reveal delay={0.06}>
+            <FAQAccordion items={faqs.items} dark={false} variant="premium" />
+          </Reveal>
         </div>
       </section>
 
