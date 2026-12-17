@@ -4,6 +4,7 @@ import { Geist, Geist_Mono, Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import { company } from "@/data/site";
 import { PageShell } from "@/components/layout/PageShell";
+import { GoogleTagManager } from "@next/third-parties/google";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -102,6 +103,7 @@ const organizationSchema = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" className="light">
+      <GoogleTagManager gtmId="GTM-W3ZLD65V" />
       <body className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${poppins.variable} antialiased`}>
         <script
           type="application/ld+json"

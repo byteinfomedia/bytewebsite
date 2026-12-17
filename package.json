@@ -23,6 +23,7 @@
   },
   "homepage": "https://github.com/aryatomar19/byteinfomedia#readme",
   "dependencies": {
+    "@next/third-parties": "^16.5.3",
     "@radix-ui/react-slot": "^1.2.4",
     "@splinetool/react-spline": "^4.1.0",
     "@splinetool/runtime": "^1.12.97",
@@ -31,7 +32,7 @@
     "framer-motion": "^12.40.0",
     "gsap": "^3.15.0",
     "lucide-react": "^1.16.0",
-    "next": "^16.2.6",
+    "next": "^16.5.3",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-type-animation": "^3.2.0",
