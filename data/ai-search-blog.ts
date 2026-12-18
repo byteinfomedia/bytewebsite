@@ -27,7 +27,7 @@ export const aiSearchBlogArticle = {
     {
       heading: "Why AI search created four different disciplines",
       body:
-        "Search is moving from ranked links to generated answers. Google AI Overviews can summarize information and link to sources, while ChatGPT, Gemini, Claude, and Perplexity answer questions conversationally. These experiences still need indexing and retrieval, but they also require clear explanations, authoritative evidence, and usable pages. Google describes AEO and GEO as terms used to describe work that remains grounded in core SEO [Google Search Central, December 18, 2026, https://developers.google.com/search/docs/fundamentals/ai-optimization-guide].",
+        "Search is moving from ranked links to generated answers. Google AI Overviews can summarize information and link to sources, while ChatGPT, Gemini, Claude, and Perplexity answer questions conversationally. These experiences still need indexing and retrieval, but they also require clear explanations, authoritative evidence, and usable pages. Google describes AEO and GEO as terms used to describe work that remains grounded in core SEO.",
     },
     {
       heading: "What is AEO?",
