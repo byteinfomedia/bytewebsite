@@ -44,7 +44,7 @@ const blogPostingSchema = {
   description: aiSearchBlog.excerpt,
   image: imageUrl,
   datePublished: "2026-06-26",
-  dateModified: "2026-06-26",
+  dateModified: "2026-12-18",
   author: {
     "@type": "Organization",
     name: company.legalName,

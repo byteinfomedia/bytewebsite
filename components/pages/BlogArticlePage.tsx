@@ -13,6 +13,7 @@ import { FeaturedBlogCard } from "@/components/sections/FeaturedBlogCard";
 import { company } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/icons/WhatsApp";
+import Link from "next/link";
 
 /** ~20px mobile / ~24px desktop — consistent bullet list indentation */
 const bulletListPadding = "pl-5 sm:pl-6";
@@ -291,12 +292,28 @@ function BlogTableOfContents({
 }
 
 type BlogArticlePageProps = {
-  article: BlogArticle;
+  article: BlogArticle & {
+    quickAnswer?: string;
+    lastUpdated?: string;
+    relatedLinks?: readonly { href: string; label: string }[];
+    sources?: readonly string[];
+  };
 };
 
 export function BlogArticlePage({ article }: BlogArticlePageProps) {
-  const { category, title, image, imageAlt, publishedAt, readTime, intro, sections, slug, href } =
-    article;
+  const {
+    category,
+    title,
+    image,
+    imageAlt,
+    publishedAt,
+    readTime,
+    intro,
+    sections,
+    slug,
+    href,
+  } = article;
+  const { quickAnswer, lastUpdated, relatedLinks, sources } = article;
   const subtitle = "subtitle" in article ? article.subtitle : undefined;
   const showTableOfContents = true;
   const faqs = "faqs" in article ? article.faqs : undefined;
@@ -412,13 +429,30 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
       label: section.heading,
     })),
     ...(faqs?.length ? [{ id: "frequently-asked-questions", label: "Frequently Asked Questions" }] : []),
-  ];
+  ].filter((heading, index, headings) =>
+    headings.findIndex((candidate) => candidate.id === heading.id) === index
+  );
 
   const articleBody = (
     <>
       <Reveal>
         <p className="text-lg leading-8 text-[#334155]">{intro}</p>
       </Reveal>
+      {quickAnswer ? (
+        <Reveal>
+          <aside
+            className="mt-6 rounded-2xl border border-[#FF6B2C]/20 bg-[#FFF8F4] p-5 sm:p-6"
+            aria-label="Quick answer"
+          >
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#FF6B2C]">
+              Quick answer
+            </p>
+            <p className="mt-2 text-base font-semibold leading-7 text-[#0A0F1C]">
+              {quickAnswer}
+            </p>
+          </aside>
+        </Reveal>
+      ) : null}
 
       <div className="mt-10 space-y-8">
         {sections.map((section, index) => (
@@ -471,6 +505,39 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
             </div>
           </Reveal>
         ) : null}
+        {relatedLinks?.length ? (
+          <Reveal>
+            <h2 className="scroll-mt-28 font-[family-name:var(--font-inter)] text-2xl font-extrabold tracking-tight text-[#0A0F1C]">
+              Related Byte Infomedia guides
+            </h2>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {relatedLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="block h-full rounded-xl border border-[#0A0F1C]/8 bg-[#F7F8FA] p-4 text-sm font-bold text-[#0A0F1C] transition hover:border-[#FF6B2C]/30 hover:text-[#FF6B2C]"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        ) : null}
+        {sources?.length ? (
+          <Reveal>
+            <h2 className="scroll-mt-28 font-[family-name:var(--font-inter)] text-2xl font-extrabold tracking-tight text-[#0A0F1C]">
+              Sources
+            </h2>
+            <ul className="mt-4 space-y-2 text-sm leading-6 text-[#334155]">
+              {sources.map((source) => (
+                <li key={source} className="break-words">
+                  {source}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        ) : null}
       </div>
     </>
   );
@@ -505,6 +572,12 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
                   <Calendar className="h-4 w-4 text-[#FF6B2C]" aria-hidden />
                   {publishedAt}
                 </span>
+                {lastUpdated ? (
+                  <span className="inline-flex items-center gap-2">
+                    <Calendar className="h-4 w-4 text-[#FF6B2C]" aria-hidden />
+                    Last updated: {lastUpdated}
+                  </span>
+                ) : null}
                 <span className="inline-flex items-center gap-2">
                   <Clock className="h-4 w-4 text-[#FF6B2C]" aria-hidden />
                   {readTime}
