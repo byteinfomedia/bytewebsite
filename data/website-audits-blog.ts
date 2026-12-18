@@ -1,6 +1,8 @@
+import type { BlogArticleSection } from "@/data/blog";
+
 export const websiteAuditsBlog = {
   slug: "five-15-minute-audits-website-losing-customers",
-  category: "Cloud Services",
+  category: "Website Audits",
   title: "Five 15-Minute Audits That Reveal Why Your Website Is Losing Customers",
   subtitle: "One Security Lapse Can Erase Five Years of Brand Marketing",
   excerpt:
@@ -16,6 +18,10 @@ export const websiteAuditsBlog = {
 
 export const websiteAuditsBlogArticle = {
   ...websiteAuditsBlog,
+  showTableOfContents: true,
+  lastUpdated: "December 18, 2026",
+  quickAnswer:
+    "Run these five 15-minute audits to find silent leaks: 1) Test your site on throttled mobile data, 2) Five-second stranger test for clarity, 3) Secret shopper your own lead forms, 4) Scan for unproven claims, 5) Count competing calls-to-action. Fix these before spending more on ads.",
   intro:
     "When a website stops generating leads or sales, most businesses reach for the exact same medicine: they pour more money into ads, hire an SEO agency, or start planning an expensive six-month redesign. Usually, none of those fix the real problem.",
   sections: [
@@ -35,7 +41,7 @@ export const websiteAuditsBlogArticle = {
       heading: "Audit 2: The Five-Second Stranger Test",
       bullets: [
         "What to do: Show your homepage to someone outside your company—a friend, a cousin, or a neighbor—for five seconds, then close the laptop and ask two questions: \"What do we actually sell?\" and \"Who is it for?\"",
-        "What most founders discover: Companies fall in love with clever slogans like \"Empowering Next-Generation Digital Synergy\" or \"Reimagining Tomorrow’s Solutions.\" Visitors don't have the patience to decode poetry. If a stranger cannot tell what you do within five seconds, they hit the back button and click on your competitor.",
+        "What most founders discover: Companies fall in love with clever slogans like \"Empowering Next-Generation Digital Synergy\" or \"Reimagining Tomorrow's Solutions.\" Visitors don't have the patience to decode poetry. If a stranger cannot tell what you do within five seconds, they hit the back button and click on your competitor.",
         "The 15-minute fix: Rewrite your main headline so it passes the clarity test. State what you do, who you help, and the concrete outcome you deliver. Save the poetic brand philosophy for your \"About\" page.",
       ],
     },
@@ -43,7 +49,7 @@ export const websiteAuditsBlogArticle = {
       heading: "Audit 3: The Secret Shopper Lead Test",
       bullets: [
         "What to do: Go to your own \"Contact Us,\" \"Book a Demo,\" or checkout page on your phone and submit a real inquiry using a personal email address.",
-        "What most founders discover: You would be shocked how many businesses spend thousands on ads every month while their contact form is silently broken—throwing an error on Safari, failing a hidden CAPTCHA, sending notifications to an ex-employee’s inbox, or dumping auto-replies straight into spam.",
+        "What most founders discover: You would be shocked how many businesses spend thousands on ads every month while their contact form is silently broken—throwing an error on Safari, failing a hidden CAPTCHA, sending notifications to an ex-employee's inbox, or dumping auto-replies straight into spam.",
         "The 15-minute fix: Test every single form, calendar link, and WhatsApp or chat button on both desktop and mobile. Time how long it takes for a real human from your team to respond. In modern B2B and service businesses, replying within ten minutes versus ten hours can multiply your conversion rate several times over.",
       ],
     },
@@ -65,7 +71,50 @@ export const websiteAuditsBlogArticle = {
     },
     {
       heading: "Fix the Leaks Before Turning Up the Hose",
-      body: "Great marketing doesn't rescue a leaky website—it just makes the leaks more expensive. Set aside seventy-five minutes this week to run these five checks honestly. You don't need a massive budget or a complete overhaul to see a lift in leads; you just need to look at your website through the eyes of a busy, skeptical customer instead of an insider. At Byte Infomedia, we build fast, secure, high-converting websites backed by rock-solid cloud infrastructure and smart digital strategy. Want a fresh pair of expert eyes on where your website might be leaving revenue on the table? Let’s talk.",
+      body: "Great marketing doesn't rescue a leaky website—it just makes the leaks more expensive. Set aside seventy-five minutes this week to run these five checks honestly. You don't need a massive budget or a complete overhaul to see a lift in leads; you just need to look at your website through the eyes of a busy, skeptical customer instead of an insider. At Byte Infomedia, we build fast, secure, high-converting websites backed by rock-solid cloud infrastructure and smart digital strategy. Want a fresh pair of expert eyes on where your website might be leaving revenue on the table? Let's talk.",
     },
-  ] 
+  ] satisfies readonly BlogArticleSection[],
+  faqs: [
+    {
+      question: "How often should I run these website audits?",
+      answer:
+        "Run them quarterly, or after any major site change (redesign, new feature, CMS migration). Monthly quick checks on forms and mobile speed are also recommended.",
+    },
+    {
+      question: "Do I need technical skills to run these audits?",
+      answer:
+        "No. These audits are designed for non-technical founders and marketers. You only need a smartphone, a browser, and 15 minutes per audit.",
+    },
+    {
+      question: "What tools can help with the mobile speed audit?",
+      answer:
+        "Use Chrome DevTools device toolbar with network throttling, or free tools like PageSpeed Insights, WebPageTest, or GTmetrix for detailed reports.",
+    },
+    {
+      question: "How do I fix a broken contact form?",
+      answer:
+        "Test the form submission end-to-end. Check form action URL, required fields, CAPTCHA settings, email delivery (including spam folder), and notification recipients. Fix one issue at a time and retest.",
+    },
+    {
+      question: "What makes a good headline for the five-second test?",
+      answer:
+        "A clear headline answers: What do you do? Who is it for? What's the outcome? Example: \"Cloud Infrastructure for Fintech Startups—Cut Deployment Time by 80%.\"",
+    },
+    {
+      question: "How many CTAs should a landing page have?",
+      answer:
+        "One primary CTA per page. Secondary links (blog, careers, social) belong in the footer. Repeat the primary CTA naturally as users scroll.",
+    },
+  ],
+  relatedLinks: [
+    { label: "Move Beyond Limits: Unlock the Power of Cloud Services", href: "/blogs/move-beyond-limits-unlock-the-power-of-cloud-services/" },
+    { label: "Multi-Cloud vs Hybrid Cloud: Which Strategy Is Right for Your Business?", href: "/blogs/multi-cloud-vs-hybrid-cloud-2026/" },
+    { label: "Byte Infomedia Website Development", href: "/website-development/" },
+  ],
+  sources: [
+    { label: "Google PageSpeed Insights", url: "https://pagespeed.web.dev/", date: "2026" },
+    { label: "Nielsen Norman Group - Mobile Usability", url: "https://www.nngroup.com/articles/mobile-usability/", date: "2026" },
+    { label: "Baymard Institute - Form Usability", url: "https://baymard.com/", date: "2026" },
+    { label: "WebAIM - Web Accessibility", url: "https://webaim.org/", date: "2026" },
+  ],
 } as const;

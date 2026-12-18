@@ -296,11 +296,11 @@ export const aiSearchBlogArticle = {
     { label: "Byte Infomedia Digital Marketing Services", href: "/digital-marketing/" },
   ],
   sources: [
-    "[Google Search Central, 2026, https://developers.google.com/search/docs/fundamentals/ai-optimization-guide]",
-    "[Google Search Central, 2026, https://developers.google.com/search/docs/fundamentals/creating-helpful-content]",
-    "[Google Search Central, 2026, https://developers.google.com/search/docs/fundamentals/how-search-works]",
-    "[Schema.org, 2026, https://schema.org/Article]",
-    "[Schema.org, 2026, https://schema.org/FAQPage]",
-    "[Schema.org, 2026, https://schema.org/BreadcrumbList]",
+    { label: "Google Search Central - AI Optimization Guide", url: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide", date: "2026" },
+    { label: "Google Search Central - Creating Helpful Content", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content", date: "2026" },
+    { label: "Google Search Central - How Search Works", url: "https://developers.google.com/search/docs/fundamentals/how-search-works", date: "2026" },
+    { label: "Schema.org - Article", url: "https://schema.org/Article", date: "2026" },
+    { label: "Schema.org - FAQPage", url: "https://schema.org/FAQPage", date: "2026" },
+    { label: "Schema.org - BreadcrumbList", url: "https://schema.org/BreadcrumbList", date: "2026" },
   ],
 } as const;

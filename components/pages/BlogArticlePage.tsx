@@ -15,6 +15,12 @@ import { cn } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/icons/WhatsApp";
 import Link from "next/link";
 
+export interface BlogSource {
+  label: string;
+  url: string;
+  date: string;
+}
+
 /** ~20px mobile / ~24px desktop — consistent bullet list indentation */
 const bulletListPadding = "pl-5 sm:pl-6";
 /** Nested bullets aligned under subheadings within indented sections */
@@ -296,7 +302,7 @@ type BlogArticlePageProps = {
     quickAnswer?: string;
     lastUpdated?: string;
     relatedLinks?: readonly { href: string; label: string }[];
-    sources?: readonly string[];
+    sources?: readonly BlogSource[];
   };
 };
 
@@ -530,9 +536,16 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
               Sources
             </h2>
             <ul className="mt-4 space-y-2 text-sm leading-6 text-[#334155]">
-              {sources.map((source) => (
-                <li key={source} className="break-words">
-                  {source}
+              {sources.map((source: BlogSource) => (
+                <li key={source.url} className="break-words">
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#FF6B2C] hover:underline"
+                  >
+                    {source.label} ({source.date})
+                  </a>
                 </li>
               ))}
             </ul>
@@ -566,24 +579,24 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
                 {subtitle}
               </h2>
             ) : null}
-            <div className="mt-5 flex flex-wrap justify-between items-start gap-4 text-sm font-semibold text-[#5F6F86]">
-              <div className="flex flex-col gap-1">
+            <div className="mt-5 flex flex-col sm:grid sm:grid-cols-3 gap-4 text-sm font-semibold text-[#5F6F86]">
+              <span className="inline-flex items-center gap-2">
+                <Calendar className="h-4 w-4 text-[#FF6B2C]" aria-hidden />
+                {publishedAt}
+              </span>
+              {lastUpdated ? (
                 <span className="inline-flex items-center gap-2">
                   <Calendar className="h-4 w-4 text-[#FF6B2C]" aria-hidden />
-                  {publishedAt}
+                  Last updated: {lastUpdated}
                 </span>
-                {lastUpdated ? (
-                  <span className="inline-flex items-center gap-2">
-                    <Calendar className="h-4 w-4 text-[#FF6B2C]" aria-hidden />
-                    Last updated: {lastUpdated}
-                  </span>
-                ) : null}
-                <span className="inline-flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-[#FF6B2C]" aria-hidden />
-                  {readTime}
-                </span>
+              ) : null}
+              <span className="inline-flex items-center gap-2">
+                <Clock className="h-4 w-4 text-[#FF6B2C]" aria-hidden />
+                {readTime}
+              </span>
+              <div className="sm:col-span-3 sm:self-end">
+                <BlogShareButtons title={title} href={href} />
               </div>
-              <BlogShareButtons title={title} href={href} />
             </div>
           </Reveal>
         </div>
